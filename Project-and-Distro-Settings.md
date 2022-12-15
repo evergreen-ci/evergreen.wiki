@@ -25,8 +25,7 @@ Evergreen username to the list of Administrators, that user will be able
 to access the Project Settings page for that project only and modify
 repository information, access settings, alerts, and keys.
 
-Permissions Requested with Mana
-\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### Permissions Requested with Mana
 
 Functionality has been added to Mana to make permission requests more
 granular. Mana Entitlements can specify whether the user should have
@@ -128,8 +127,7 @@ comma-delimited.
 Aliases can also be defined locally as shown
 [here](https://github.com/evergreen-ci/evergreen/wiki/Using-the-Command-Line-Tool#local-aliases).
 
-GitHub Pull Request Testing
-\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### GitHub Pull Request Testing
 
 Checking this box will have Evergreen automatically create a patch for
 each pull request opened in the repository as well as each subsequent
@@ -156,8 +154,7 @@ This supports Github checks on commits (i.e. to be visible at
 regexes/tags are required, and Github statuses will be sent with only
 the status of those tasks on the mainline commit version.
 
-Trigger Versions With Git Tags
-\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### Trigger Versions With Git Tags
 
 This allows for versions to be created from pushed git tags.
 
@@ -325,7 +322,7 @@ Options:
 -   Enable for Tasks in Patches: Users can use task sync in their
     patches.
 
-Virtual Workstation Commands \'\'\'\'\'\'\'\'\'
+### Virtual Workstation Commands
 
 Users can specify custom commands to be run when setting up their
 virtual workstation.
@@ -339,12 +336,12 @@ Options:
     the setup CLI command from the workstation, allowing for an optional
     working subdirectory to be passed in.
 
-Performance Plugin \'\'\'\'\'\'\'\'\'
+### Performance Plugin
 
 Users can enable the performance plugin for tracking historical
 performance of tasks and tests.
 
-Build Baron \'\'\'\'\'\'\'\'\'
+### Build Baron
 
 Configure the build baron to create build failure tickets under a
 specific project from a list of projects to search for failures.
@@ -356,7 +353,7 @@ Options:
 -   Ticket Search Projects: JIRA projects for the build baron to search
     in when looking for failures.
 
-Task Annotation Settings \'\'\'\'\'\'\'\'\'
+### Task Annotation Settings 
 
 Configure custom API integrations when generating build failure tickets.
 
@@ -500,7 +497,7 @@ github_checks_aliases:
    task: "^test.*$"
 ```
 
-Scheduling Settings \'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### Scheduling Settings 
 
 [View setting
 definition](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Settings#scheduling-settings)
@@ -509,7 +506,7 @@ definition](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Se
 deactivate_previous: true
 ```
 
-Virtual Workstation Commands \'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### Virtual Workstation Commands 
 
 [View setting
 definition](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Settings#virtual-workstation-commands)
@@ -545,7 +542,7 @@ build_baron_settings:
     - EVG
 ```
 
-Task Annotation Settings \'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'\'
+### Task Annotation Settings 
 
 [View setting
 definition](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Settings#task-annotation-settings)
