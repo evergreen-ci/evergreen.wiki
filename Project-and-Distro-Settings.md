@@ -5,8 +5,6 @@ dropdown on the navigation menu. All users can access the distro
 settings page and Project Admins and Superusers can access the project
 settings page.
 
-!\[sidebar.png\](images/sidebar.png)
-
 ## Types of Special Users
 
 This is a test
@@ -64,8 +62,6 @@ Admins can modify which GitHub repository the project points to and
 change the owner, repository name, or branch that is to be tracked by
 Evergreen.
 
-!\[settings.png\](images/settings.png)
-
 Admins can also set the branch project to inherit values from a
 repo-level project settings configuration. This can be learned about at
 [\'Using Repo Level
@@ -89,14 +85,10 @@ users basic access to this project. Note this is different from the
 Private/Public setting above, which restricts access for users that are
 not logged in.
 
-!\[admins.png\](images/admins.png)
-
 ### Scheduling Settings
 
 Admins can enable the ability to unschedule old tasks if a more recent
 commit passes.
-
-!\[schedule.png\](images/schedule.png)
 
 ### Variables
 
@@ -109,8 +101,6 @@ Options:
     be visible on the projects page or by API routes.
 -   Checking **admin only** ensures that the variable can only be used
     by admins and mainline commits.
-
-!\[vars.png\](images/vars.png)
 
 ### Aliases
 
@@ -144,8 +134,6 @@ to be defined in the \"Patch Trigger Aliases\" section.
 For security reasons, commits by users outside of your organization will
 not automatically be run. A patch will still be created and must be
 manually authorized to run by a logged-in user.
-
-!\[pr_testing.png\](images/pr_testing.png)
 
 ### Github Checks
 
@@ -369,8 +357,6 @@ Options:
 The Distros page allows all users to see all available distros a project
 can run tasks on. As a superuser or admin, one can also add new distro
 configurations to be used by other users.
-
-!\[distros.png\](images/distros.png)
 
 Distros describe machine configuration that run tasks as well as the
 worker pools were tasks execute. As a result much of the available
