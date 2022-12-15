@@ -753,23 +753,23 @@ Aborts a single patch using its ID and returns the patch
 
 Update the list of tasks that the specified patch will run. This works both for initially specifying a patch's tasks, as well as for adding additional tasks to an already-scheduled patch.  The request body should be in the following format: 
 
-{
-  "description": "this is my patch",
-      "variants": [
-      {
-             "id": "variant-1",
-                    "tasks": ["task1", task2"]
-                        },
-      {
-             "id": "variant-2",
-                    "tasks": ["task2", task3"]
-                        }
-                          ]
-                          }"]
-      }"]
-      }
-      ]
-}
+    {
+      "description": "this is my patch",
+          "variants": [
+          {
+                 "id": "variant-1",
+                        "tasks": ["task1", task2"]
+                            },
+          {
+                 "id": "variant-2",
+                        "tasks": ["task2", task3"]
+                            }
+                              ]
+                              }"]
+          }"]
+          }
+          ]
+    }
 
 |Name              |Type                           | Description    
 ---------------------------------------------------------------------------------------
