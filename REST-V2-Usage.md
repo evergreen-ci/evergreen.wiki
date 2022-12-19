@@ -1,5 +1,3 @@
-# REST V2 Usage
-
 # General Functionality
 
 ## A note on authentication
@@ -57,7 +55,7 @@ the queried endpoint.
 
 ## Task
 
-The task is a basic unit of work understood by evergreen. They usually
+The task is a basic unit of work understood by Evergreen. They usually
 comprise a suite of tests or generation of a set of artifacts.
 
 ### Objects
@@ -94,8 +92,8 @@ comprise a suite of tests or generation of a set of artifacts.
 | `logs`                 | logs_object   | Object containing additional information about the logs for this task                                                                                                                                                                                                |
 | `time_taken_ms`        | int           | Number of milliseconds this task took during execution                                                                                                                                                                                                               |
 | `expected_duration_ms` | int           | Number of milliseconds expected for this task to execute                                                                                                                                                                                                             |
-| `previous_executions`  | \[Task\]      | Optional. Contains previous executions of the task if they were requested, and available. May be empty.                                                                                                                                                              |
-| `parent_task_id`       | string        | Optional. The ID of the task\'s parent display task, if requested and available                                                                                                                                                                                      |
+| `previous_executions`  | \[Task\]      | Contains previous executions of the task if they were requested, and available. May be empty.                                                                                                                                                              |
+| `parent_task_id`       | string        | The ID of the task\'s parent display task, if requested and available                                                                                                                                                                                      |
 
 **Logs**
 
@@ -831,7 +829,16 @@ buildvariant.
 | `actual_makespan_ms`    | int        | Actual makespan measured during execution                                                                                                                                                                                                                                        |
 | `origin`                | string     | The source of the patch, a commit or a patch                                                                                                                                                                                                                                     |
 | `status_counts`         | Object     | Contains aggregated data about the statuses of tasks in this build. The keys of this object are statuses and the values are the number of tasks within this build in that status. Note that this field provides data that you can get yourself by querying tasks for this build. |
-| `task_cache`            | Object     | Contains a subset of information about tasks for the build; this is not provided/accurate for most routes ([get versions for project](https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage#get-versions-for-a-project) is an exception).                                 |
+| `task_cache`            | Object     | Contains a subset of information about tasks for the build; this is not provided/accurate for most routes ([get versions for project](https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage#get-versions-for-a-project) is an exception). |
+| `definition_info`       | Object     | Some routes will return information about the variant as defined in the project. Does not expand expansions; they will be returned as written in the project yaml (i.e. `${syntax}`) |
+
+
+**Definition Info**
+
+| Name      | Type | Description                                           |
+|-----------|--------|-----------------------------------------------------|
+| cron      | string | The cron defined for the variant, if provided, as defined [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants)         |
+| batchtime | int    | The batchtime defined for the variant, if provided, as defined [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants) |
 
 
 ### Endpoints
