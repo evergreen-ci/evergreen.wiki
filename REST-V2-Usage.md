@@ -1212,7 +1212,7 @@ start as query parameters to support legacy behavior).
 
 Returns the last set number of completed tasks that exist for a given
 project. Parameters should be passed into the JSON body. Ensure that a
-task name rather than a task ID is passed int the URL.
+task name rather than a task ID is passed into the URL.
 
 **Parameters**
 
@@ -1221,6 +1221,29 @@ task name rather than a task ID is passed int the URL.
 | limit         | int    | Optional. The number of latest versions to be searched. Defaults to 20. |
 | start_at      | int    | Optional. The version order number to start returning results after.    |
 | build_variant | string | If set, will only include tasks that have run on this build variant.    |
+
+#### Get Execution Info for a Task
+
+    GET /projects/<project_id>/tasks/executions
+
+Right now, this returns the number of times the given task has executed (i.e. succeeded or failed). 
+Parameters should be passed into the JSON body. 
+
+**Parameters**
+
+| Name          | Type     | Description                               |
+|---------------|----------|-------------------------------------------|
+| task_name     | string   | Required. The task to return execution info for. |
+| build_variant | string   | Required. The build variant to return task execution info for.  |
+| start_time    | Time     | Required. Will only return execution info after this time. Format should be 2022-12-01T12:30:00.000Z  |
+| end_time      | Time.    | Optional. If not provided, will default to the current time. |
+| requesters    | []string | Optional. If not provided, will default to `gitter_request` (versions created by git commit). Can also be `github_pull_request`, `trigger_request` (Project Trigger versions) , `merge_test` (commit queue patches), or `ad_hoc` (periodic builds) |
+
+**Response**
+
+| Name           | Type                         | Description                                                                                                                                                                                                  |
+|----------------|-----|-------------------------------------------|
+| num_completed  | int | The number of completed executions for the task/variant pair within the given interval. |
 
 
 #### Rotate Variables
