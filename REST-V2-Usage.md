@@ -192,7 +192,7 @@ For example, to set activate the task and set its status priority to
       "priority": 100
     }
 
-Task Annotations \-\-\--
+## Task Annotations
 
 Task Annotations give users more context about task failures.
 
@@ -459,7 +459,7 @@ the given task.
 | execution | int  | Optional. The 0-based number corresponding to the execution of the task. Defaults to 0, meaning the first time the task was run. |
 
 
-Manifest \-\-\--
+## Manifest
 
 A manifest is a representation of the modules associated with a version.
 
