@@ -1224,7 +1224,7 @@ task name rather than a task ID is passed into the URL.
 
 #### Get Execution Info for a Task
 
-    GET /projects/<project_id>/tasks/executions
+    GET /projects/<project_id>/task_executions
 
 Right now, this returns the number of times the given task has executed (i.e. succeeded or failed). 
 Parameters should be passed into the JSON body. 
