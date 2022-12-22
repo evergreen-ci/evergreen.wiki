@@ -1,5 +1,3 @@
-# Materialized Intelligence
-
 Materialized Intelligence is R&D Developer Productivity's data offering for downstream analytics and business intelligence. We aim to provide a self-service platform for users to access and analyze data from Evergreen and other Dev Prod projects. This platform leverages [Mongo Trino](https://docs.dataplatform.prod.corp.mongodb.com/docs/Trino/Introduction) and [Mongo Automated Reporting System](https://docs.dataplatform.prod.corp.mongodb.com/docs/MARS/Introduction) (MARS) so that users can access any quantity of data without waiting on Dev Prod teams and without impacting production Dev Prod systems.
 
 ## Getting Started
@@ -16,13 +14,12 @@ This section provides the most up-to-date description of our data sets in Trino,
 ### Evergreen Test Statistics
 Daily aggregated statistics for test executions run in Evergreen. Test stats are aggregated by project, variant, task name, test name, request type, and the UTC date on which the test ran and partitioned by the project and date (in ISO format). For example, the partition `mongodb-mongo-master/2022-12-05` would contain the daily aggregated test stats for all tests run on `2022-12-05` in the `mongodb-mongo-master` project. When running queries against this view, it is highly recommended to always filter by project and date. Stats are aggregated by project, variant, task name, test name, request type, and the UTC date the test ran.
 
-#### Data
-Catalog: `awsdatacatalog`
+#### Table
+| Catalog        | Schema        | View                             |
+| ---------------|---------------|----------------------------------|
+| awsdatacatalog | dev_prod_live | v__results__daily_test_stats__v1 |
 
-Schema: `dev_prod_live`
-
-View: `v__results__daily_test_stats__v1`
-
+#### Columns
 | Name                      | Type    | Description |
 |---------------------------|---------|-------------|
 | project                   | VARCHAR | Unique project identifier.
