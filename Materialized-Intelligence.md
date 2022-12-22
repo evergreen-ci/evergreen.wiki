@@ -15,9 +15,9 @@ This section provides the most up-to-date description of our data sets in Trino,
 Daily aggregated statistics for test executions run in Evergreen. Test stats are aggregated by project, variant, task name, test name, request type, and the UTC date on which the test ran and partitioned by the project and date (in ISO format). For example, the partition `mongodb-mongo-master/2022-12-05` would contain the daily aggregated test stats for all tests run on `2022-12-05` in the `mongodb-mongo-master` project. When running queries against this view, it is highly recommended to always filter by project and date. Stats are aggregated by project, variant, task name, test name, request type, and the UTC date the test ran.
 
 #### Table
-| Catalog        | Schema        | View                             |
-| ---------------|---------------|----------------------------------|
-| awsdatacatalog | dev_prod_live | v__results__daily_test_stats__v1 |
+| Catalog        | Schema          | View                                     |
+| ---------------|-----------------|------------------------------------------|
+| awsdatacatalog | dev\_prod\_live | v\_\_results\_\_daily\_test\_stats\_\_v1 |
 
 #### Columns
 | Name                      | Type    | Description |
