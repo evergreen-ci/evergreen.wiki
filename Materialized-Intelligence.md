@@ -26,7 +26,7 @@ Daily aggregated statistics for test executions run in Evergreen. Test stats are
 | variant                   | VARCHAR | Name of the build variant the test ran on.
 | task\_name                | VARCHAR | Name of the task that the test ran under. This is the display task name for tasks that are part of a display task.
 | test\_name                | VARCHAR | Name of the test.
-| request\_type             | VARCHAR | Name of the trigger that requested the test execution. Will always be one of: patch\_request, github\_pull\_request, gitter\_request (mainline), trigger\_request, merge\_test (commit queue), or ad\_hoc (periodic build).
+| request\_type             | VARCHAR | Name of the trigger that requested the test execution. Will always be one of: `patch_request`, `github_pull_request`, `gitter_request` (mainline), `trigger_request`, `merge_test` (commit queue), or `ad_hoc` (periodic build).
 | num\_pass                 | BIGINT  | The number of times the test grouping passed that day.
 | num\_fail                 | BIGINT  | The number of times the test grouping failed that day.
 | total\_pass\_duration\_ns | DOUBLE  | The average duration, in nanoseconds, of tests that passed that day.
