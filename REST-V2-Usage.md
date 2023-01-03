@@ -1128,7 +1128,7 @@ the commit queue if specified. For lists, if there is a complementary
 while the \"delete\" field indicates items to be deleted. Otherwise, the
 given list will overwrite the original list.
 
-Copy a Project 
+#### Copy a Project 
 
     POST /projects/<project_id>/copy?new_project=<new_project_id>
 
