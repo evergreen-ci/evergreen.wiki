@@ -30,7 +30,7 @@ Statuses that correspond here are:
 * Will Run
 * Dispatched  
 
-They all indicate that the task has yet to begin executing, but Evergreen has the intention of executing the task in the near-future. Since these tasks have not yet begun executing, they cannot be restarted nor can they be aborted. If you wish to prevent a scheduled task from being executed, you may unschedule it and Evergreen will ignore it until it is re-scheduled.
+This indicates that the task has yet to begin executing, but Evergreen has the intention of executing the task in the near-future. Since these tasks have not yet begun executing, they cannot be restarted nor can they be aborted. If you wish to prevent a scheduled task from being executed, you may unschedule it and Evergreen will ignore it until it is re-scheduled. For tasks that are not yet in the dispatched category, the priority for a task may also be modified, where a higher priority (up to 100) will prioritize the task running relative to other scheduled tasks, and the minimum priority that can be se is -1, which is akin to manually unscheduling a task.
 ## In-progress
 Statuses that correspond here are:
 * Running 
