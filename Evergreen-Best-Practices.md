@@ -1,8 +1,10 @@
-### Task Directory ##
+# Evergreen Best Practices
+
+## Task Directory
 
 Evergreen creates a temporary task directory for each task. Commands by default execute in that directory. Evergreen will clean up that directory in between tasks unless explicit configured not to. Please don't write outside this directory, as Evergreen won't be able to delete the data your task has written.
 
-### subprocess.exec ###
+## subprocess.exec
 
 In general, use [subprocess.exec](https://github.com/evergreen-ci/evergreen/wiki/Project-Commands#subprocess-exec) instead of shell.exec.
 
@@ -14,11 +16,11 @@ The reasons to prefer subprocess.exec include:
 
 You can pass environment variables to subprocess.exec if you'd like to pass expansions. It's a good idea to avoid shell.exec as much as possible.
 
-### Task Tags ###
+## Task Tags
 
 Use [task tags](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#task-tags) to reduce repetition in your Evergreen configuration file.
 
-### Expansions ###
+## Expansions
 
 Be cautious about Evergreen's expansion syntax.
 

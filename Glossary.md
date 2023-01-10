@@ -1,3 +1,5 @@
+# Glossary
+
 * **build**: A build is a set of tasks in a single build variant in a single version.
 * **build variant**: A build variant is a distro configured in a project. It contains a distro name and some metadata.
 * **command**: A tasks runs one or more commands. There are separate commands to do things like run a program or upload a file to s3.

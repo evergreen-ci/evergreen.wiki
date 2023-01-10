@@ -1,4 +1,6 @@
-# Task Statuses
+# Evergreen Task Statuses 
+
+## Task Statuses
 
 Evergreen's New UI has the following task statuses.  These statuses are described below. 
 > ![image](https://user-images.githubusercontent.com/94386332/176959251-0f71c73a-9c79-4c7b-909a-6869558142ac.png)
@@ -22,21 +24,21 @@ Evergreen's New UI has the following task statuses.  These statuses are describe
 * Blocked -  Task is blocked on a dependency, and the dependency has finished with a status other than the one the task depends on. If the task is configured to override dependencies the task will be set to run instead. 
 * Unscheduled - Unscheduled tasks are not scheduled to run, and require action from the user in order to be executed by Evergreen.
 
-# Task Lifecycle
+## Task Lifecycle
 Broadly, the state of any given task can be described by one of 3 fundamental stages: **scheduled, in-progress, and finished.** The stage that a task is in dictates what operations are permitted on it by the user.
-## Scheduled
+### Scheduled
 Statuses that correspond here are:
 * Pending
 * Will Run
 * Dispatched  
 
 This indicates that the task has yet to begin executing, but Evergreen has the intention of executing the task in the near-future. Since these tasks have not yet begun executing, they cannot be restarted nor can they be aborted. If you wish to prevent a scheduled task from being executed, you may unschedule it and Evergreen will ignore it until it is re-scheduled. For tasks that are not yet in the dispatched category, the priority for a task may also be modified, where a higher priority (up to 100) will prioritize the task running relative to other scheduled tasks, and the minimum priority that can be se is -1, which is akin to manually unscheduling a task.
-## In-progress
+### In-progress
 Statuses that correspond here are:
 * Running 
 
 A running task cannot be re-scheduled, and it cannot be restarted directly. We must either wait for it to complete, or we may prematurely abort the task, causing it to fail, at which point we may restart the task. Note that the task will likely not be able for restart immediately after it is aborted because clicking abort simply marks the task to get aborted, and it usually takes Evergreen a few seconds to notice this and stop the task's execution.
-## Finished
+### Finished
 Statuses that correspond here are:
 * Succeeded
 * Failed
