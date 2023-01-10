@@ -1218,7 +1218,7 @@ task name rather than a task ID is passed into the URL.
 
 | Name          | Type   | Description                                                             |
 |--------------------|---------|-------------------------------------------|
-| limit         | int    | Optional. The number of latest versions to be searched. Defaults to 20. |
+| num_versions  | int    | Optional. The number of latest versions to be searched. Defaults to 20. |
 | start_at      | int    | Optional. The version order number to start returning results after.    |
 | build_variant | string | If set, will only include tasks that have run on this build variant.    |
 
