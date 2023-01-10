@@ -9,7 +9,7 @@ When there are lots of commits coming in, Evergreen can spin up new hosts to run
 Use only what you need.
 
 ##### Multiplatform Support
-Evergreen is built in Go, an awesome new programming language from Google.
+Evergreen is built in Go.
 Your tests can run on any machine that Evergreen can cross-compile its agent for, so it can run on all of Go's myriad supported operating systems and architectures, including
  1. Linux
  2. OSX
