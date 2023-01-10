@@ -698,7 +698,7 @@ Parameters:
     internally.
 -   `destination`: expansion name to save the value to.
 
-mac.sign \^\^\^\^\^\^
+## mac.sign
 
 `mac.sign` signs and/or notarizes the mac OS artifacts. It calls
 internal macOS signing and notarization service.
