@@ -1,11 +1,13 @@
+# Commit Queue
+
 Evergreen's commit queue merges changes after the code has passed a set of tests.
 
-# Rationale 
+## Rationale 
 Gating every merge on a green build means every commit on the tracked branch had a green build. This way: 
 * No one bases their work on broken code.
 * Every commit on the mainline branch is potentially releasable/deployable.
 
-# Workflow
+## Workflow
 The following is what logically happens, though Evergreen will parallelize tests for speed.
 1. Changes are ready to be introduced to the repo.
 
@@ -21,24 +23,24 @@ The following is what logically happens, though Evergreen will parallelize tests
 
 4. If the tests pass, the merge commit is pushed to GitHub.
 
-# Modes of Operation
+## Modes of Operation
 Changes can be added to the commit queue from pull requests, the CLI, or the UI.
-## PR
+### PR
 For projects that use GitHub pull requests for code review, the commit queue integrates with the PR workflow. When the PR is approved and ready to be merged, changes are added to the queue through the PR and commit queue feedback is provided in status checks on the PR.
-### Trigger
+#### Trigger
 Add a PR to the commit queue by adding a comment on the PR: `evergreen merge` 
 
 ![comment.png](images/comment.png)
 
 If successful, the PR will be merged with the PR title as the commit title. Any text after a newline in the "evergreen merge" comment will be added as the commit message.
 
-### Feedback
+#### Feedback
 Evergreen sends a status to the PR when the changes are enqueued, when the merge test has begun, and when the merge test is complete. Once the merge test has begun, the status links to the version. Note that because the commit queue merge is itself a Github check, you should omit the "evergreen/commitqueue" check from branch protection settings, if you require that checks pass before a PR can merge.
 
 ![github_status.png](images/github_status.png)
 ![github_status_fail.png](images/github_status_fail.png)
 
-### Set-Module
+#### Set-Module
 NOTE: this feature isn't currently working as expected. Fix is being tracked in [EVG-18256](https://jira.mongodb.org/browse/EVG-18256).
 Add other PRs for repos defined as modules in the project's configuration file with the `--module MODULE:PR` option to the `evergreen merge` comment, where MODULE is the name of a module defined in the evergreen.yml project configuration file and PR is the PR number in the module's repo. When the test passes all the PRs will be merged. The option can be repeated for multiple modules. For instance: 
 
@@ -46,14 +48,14 @@ Add other PRs for repos defined as modules in the project's configuration file w
 
 The module can only be set when initially adding the main PR to the commit queue since the test is immediately finalized.
 
-## CLI
+### CLI
 For projects using other code review tools, changes can be uploaded to Evergreen using the `evergreen commit-queue` subcommands in the Evergreen CLI. 
-### Trigger
+#### Trigger
 `evergreen commit-queue merge --project <project_id>`
 
 Enqueue the branch checked out in Git on the project's commit queue to be merged into the project's tracked branch.
 
-#### Options
+##### Options
 * `--pause`
 
 Upload the changes, but don't begin to test the changes. Used in conjunction with `evergreen commit-queue set-module` when the changes include corresponding changes to a module.
@@ -70,17 +72,17 @@ Pass in either a single commit hash, or a range `<commit_hash1>..<commit_hash2>`
 
 This flag forces the item to the front of the queue. Use this sparingly and only for urgent scenarios, such as an urgent revert.
 
-### Feedback
+#### Feedback
 The merge is performed by a "Commit Queue Merge" task added to the patch when the changes reach the head of the queue.
 
 ![merge_task.png](images/merge_task.png)
 
-### Set-Module
+#### Set-Module
 `evergreen commit-queue set-module --patch <id> --module <module>` 
 
 Add changes to a project module.
 
-#### Options
+##### Options
 * `--patch [ID], --id [ID], -i [ID]` 
 
 Add to patch ID created with `evergreen commit-queue merge --pause`
@@ -89,7 +91,7 @@ Add to patch ID created with `evergreen commit-queue merge --pause`
 
 Module name as defined in the project configuration file.
 
-#### CLI Set-Module Workflow
+##### CLI Set-Module Workflow
 1. Upload the main changes to Evergreen. Retain the patch ID printed to the console.
 
 `evergreen commit-queue merge --pause ...`
@@ -102,7 +104,7 @@ Module name as defined in the project configuration file.
 
 `evergreen commit-queue merge --resume <id> ...`
 
-## UI
+### UI
 
 You can enqueue a **successful** patch to the commit queue using the Add to Commit Queue button (assuming that you own the patch or are a project administrator).
 
@@ -112,7 +114,7 @@ All commits in the patch will be squashed, unless the patch was created using `-
 
 ![enqueue_patch.png](images/enqueue_patch.png)
 
-# Notifications
+## Notifications
 Adjust your notifications on commit queue milestones on the [Notifications page](https://evergreen.mongodb.com/notifications).
 
 ![notifications.png](images/notifications.png)
@@ -121,46 +123,46 @@ Milestones include:
 * Changes reached the head of the queue and merge test has begun.
 * Merge test passed/failed
 
-# Configuration
+## Configuration
 Project admins configure the commit queue through the [Projects page](https://evergreen.mongodb.com/projects) in the Evergreen UI. On a per project basis they can
 * Enable and disabled the commit queue
 * Choose the [GitHub merge method](https://help.github.com/en/articles/about-merge-methods-on-github) (squash, merge, or rebase)
 * Add/remove patch definitions for tests to be run against PRs (tags or variant and task regexes)
 
-# Queue Monitoring
+## Queue Monitoring
 The commit queue for a specified project can be viewed in the [web UI](https://spruce.mongodb.com/commit-queue/mongodb-mongo-master)
 Additionally, the Evergreen CLI exposes two subcommands under `evergreen commit-queue` to monitor the commit queue 
 
-## List
+### List
 `evergreen commit-queue list --project <project_id>`
 
 List the items on one project's queue.
 
-### Options
+#### Options
 * `--project PROJECT, -p PROJECT` list the queue of PROJECT
 
-## Delete
+### Delete
 `evergreen commit-queue delete --item <item>`
 
 Delete an item from a queue. Must be the user who uploaded the item or a project admin.
 If the item is already picked up by the commit queue it will not be aborted.
 
-### Options
+#### Options
 
 * `--item ITEM, -i ITEM` 
 
 delete the ITEM specified. 
 Item can be either the patch ID or PR number (if applicable)
 
-# Backport
+## Backport
 Trivial backports can be automated with the commit queue. Create a backport patch to test the changes on the target branch, choosing the tasks necessary to validate the changes on the target branch. When the backport patch passes the changes are automatically added to the target branch's commit queue. **The backport patch is not added to the commit queue until tasks chosen have passed.**
 
 ![backport.png](images/backport.png)
 
-## Creating a backport patch
+### Creating a backport patch
 `evergreen commit-queue backport`
 
-### Options
+#### Options
 * `--backport-project, -b`
 
 Select the project corresponding to the target branch to backport onto.
@@ -173,7 +175,7 @@ Specify the tasks to run in the backport patch.
 
 Specify changes to backport. `--commit-sha` specifies a single commit to cherry-pick on top of the target project's tracked branch. `--existing-patch` is the id of an existing commit queue patch in another project to pull changes from.
 
-# FAQ
+## FAQ
 > The merge test for a PR failed.  How do I resubmit?
 
 Fix the PR and type another triggering comment. Do not restart the failing task.
