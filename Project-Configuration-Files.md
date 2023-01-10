@@ -5,7 +5,7 @@ contain a set of tasks and variants to run those tasks on, and are
 stored within the repository they test. Project files are written in a
 simple YAML config language.
 
-# Examples
+## Examples
 
 Before reading onward, you should check out some example project files:
 
@@ -21,9 +21,9 @@ Before reading onward, you should check out some example project files:
 Though some of them are quite large, the pieces that make them up are
 very simple.
 
-# Basic Features
+## Basic Features
 
-## Tasks
+### Tasks
 
 A task is any discrete job you want Evergreen to run, typically a build,
 test suite, or deployment of some kind. They are the smallest unit of
@@ -70,14 +70,14 @@ which allows grouping tasks to limit whether [those tasks should run on
 patches/git
 tags/etc.](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#limiting-when-a-task-will-run)
 
-### Commands
+#### Commands
 
 Commands are the building blocks of tasks. They do things like clone a
 project, download artifacts, and execute arbitrary shell scripts. Each
 command has a set of parameters that it can take. A full list of
 commands and their parameters is accessible [here](Project-Commands).
 
-### Functions
+#### Functions
 
 Functions are a simple way to group a set of commands together for
 reuse. They are defined within the file as
@@ -87,10 +87,10 @@ functions:
   "function name":
     - command: "command.name"
     - command: "command.name2"
-    # ...and so on
+    ## ...and so on
 
 
-  # a real example from Evergreen's tests:
+  ## a real example from Evergreen's tests:
   "start mongod":
       - command: shell.exec
         params:
@@ -116,7 +116,7 @@ and they are referenced within a task definition by
   commands:
   - func: "function name"
 
-  # real example from the MongoDB server
+  ## real example from the MongoDB server
   - func: "run tests"
     vars:
       resmoke_args: --help
@@ -127,7 +127,7 @@ Notice that the function reference can define a set of `vars` which are
 treated as expansions within the configuration of the commands in the
 function.
 
-## Tests
+### Tests
 
 As you\'ve read above, a task is a single unit of work in Evergreen. A
 task may contain any number of logical tests. A test has a name, status,
@@ -158,7 +158,7 @@ the command will no-op by default. If you\'d like the task to instead
 fail in this scenario, you can specify `must_have_test_results: true` in
 your task
 
-## Build Variants
+### Build Variants
 
 Build variants are a set of tasks run on a given platform. Each build
 variant has control over which tasks it runs, what distro it runs on,
@@ -274,12 +274,12 @@ aliases, plugins) directly within the yaml rather than on the project
 page UI, for better accessibility and maintainability. Read more
 [here](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Settings#version-control).
 
-# Advanced Features
+## Advanced Features
 
 These features will help you do more complicated workloads with
 Evergreen.
 
-## Include
+### Include
 
 Configuration files listed in `include` will be merged with the main
 project configuration file. All top-level configuration files can define
@@ -290,13 +290,13 @@ file.
 ``` yaml
 include: 
    - filename: other.yml
-   - filename: small.yml # path to file inside the module's repo
+   - filename: small.yml ## path to file inside the module's repo
      module: module_name
 ```
 
 Warning: YAML anchors currently not supported
 
-### Merging Rules
+#### Merging Rules
 
 We will maintain the following merge rules:
 
@@ -319,7 +319,7 @@ We will maintain the following merge rules:
     merge generated variants.
 -   Matrix definitions or axes cannot be defined for more than one yaml.
 
-### Validating changes to config files
+#### Validating changes to config files
 
 When editing yaml project files, you can verify that the file will work
 correctly after committing by checking it with the \"validate\" command.
@@ -340,7 +340,7 @@ The validation step will check for
         not exist
     -   merging errors from include files
 
-## Modules
+### Modules
 
 For patches that run tests based off of changes across multiple
 projects, the modules field may be defined to specify other git projects
@@ -378,7 +378,7 @@ Fields:
 -   `auto_update`: if true, the latest revision for the module will be
     dynamically retrieved for each Github PR and CLI patch submission
 
-## Pre, Post, and Timeout
+### Pre, Post, and Timeout
 
 All projects can have a `pre` and `post` field which define a list of
 command to run at the start and end of every task that isn\'t in a task
@@ -399,7 +399,7 @@ pre:
     params:
       working_dir: src
       script: |
-        # do setup
+        ## do setup
 
 post:
   - command: attach.results
@@ -439,7 +439,7 @@ defaults to 2 hours.
 Example:
 
 ``` yaml
-exec_timeout_secs: 60 # automatically fail any task if it takes longer than a minute to finish.
+exec_timeout_secs: 60 ## automatically fail any task if it takes longer than a minute to finish.
 buildvariants:
 - name: osx-108
   display_name: OSX
@@ -452,7 +452,7 @@ tasks:
   name: compile
   commands:
     - command: shell.exec
-      timeout_secs: 10 # force this command to fail if it stays "idle" for 10 seconds or more
+      timeout_secs: 10 ## force this command to fail if it stays "idle" for 10 seconds or more
       params:
         script: |
           sleep 1000
@@ -471,7 +471,7 @@ pre:
   - ...
 ```
 
-## Early Host Termination
+### Early Host Termination
 
 You can specify commands to be run in case that the host needs to be
 unexpectedly terminated. Currently, these commands are only called when
@@ -486,7 +486,7 @@ early_termination:
     script: "echo 'spot instance is being taken away'"
 ```
 
-## Limiting When a Task Will Run
+### Limiting When a Task Will Run
 
 The following can be added to a task definition OR to a task listed
 under a build variant (so that it will only effect that variant\'s
@@ -511,7 +511,7 @@ To cause a task to not run at all, set `disable: true`.
 Can also set batchtime or cron on tasks or build variants, detailed
 [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants).
 
-## Expansions
+### Expansions
 
 Expansions are variables within your config file. They take the form
 `${key_name}` within your project, and are defined on a project-wide
@@ -555,7 +555,7 @@ string will be used. If the default value is prepended with an asterisk
 and that expansion also does not exist, the empty string will also be
 used.
 
-### Usage
+#### Usage
 
 Expansions can be used as input to any yaml command field that expects a
 string. The flip-side of this is that expansions are not currently
@@ -565,7 +565,7 @@ supported for fields that expect boolean or integer inputs, including
 If you find **a command** that does not accept string expansions, please
 file a ticket or issues. That's a bug.
 
-### Default Expansions
+#### Default Expansions
 
 Every task has some expansions available by default:
 
@@ -649,7 +649,7 @@ given module
 -   `${<module_name>_owner}` is the Github repo owner for the evergreen
     module associated with this task
 
-## Task Tags
+### Task Tags
 
 Most projects have some implicit grouping at every layer. Some tests are
 integration tests, others unit tests; features can be related even if
@@ -662,19 +662,19 @@ be self-explanatory and human-readable.
 
 ``` yaml
 tasks:
-  # this task is an integration test of backend systems; it requires a running database
+  ## this task is an integration test of backend systems; it requires a running database
 - name: db
   tags: ["integration", "backend", "db_required"]
   commands:
     - func: "do test"
 
-  # this task is an integration test of frontend systems using javascript
+  ## this task is an integration test of frontend systems using javascript
 - name: web_admin_page
   tags: ["integration", "frontend", "js"]
   commands:
     - func: "do test"
 
-  # this task is an integration test of frontend systems using javascript
+  ## this task is an integration test of frontend systems using javascript
 - name: web_user_settings
   tags: ["integration", "frontend", "js"]
   commands:
@@ -686,7 +686,7 @@ of tasks.
 
 ``` yaml
 buildvariants:
-  # this project only does browser tests on OSX
+  ## this project only does browser tests on OSX
 - name: osx
     display_name: OSX
     run_on:
@@ -697,7 +697,7 @@ buildvariants:
         - osx-distro-test
     - name: ".js"
 
-  # this variant does everything
+  ## this variant does everything
 - name: ubuntu
     display_name: Ubuntu
     run_on:
@@ -705,7 +705,7 @@ buildvariants:
     tasks:
     - name: "*"
 
-  # this experimental variant runs on a tiny computer and can't use a database or run browser tests
+  ## this experimental variant runs on a tiny computer and can't use a database or run browser tests
 - name: ubuntu_pi
     display_name: Ubuntu Raspberry Pi
     run_on:
@@ -718,14 +718,14 @@ Tags can also be referenced in dependency definitions.
 
 ``` yaml
 tasks:
-  # this project only does long-running performance tests on builds with passing unit tests
+  ## this project only does long-running performance tests on builds with passing unit tests
 - name: performance
   depends_on:
   - ".unit"
   commands:
     - func: "do test"
 
-  # this task runs once performance and integration tests finish, regardless of the result
+  ## this task runs once performance and integration tests finish, regardless of the result
 - name: publish_binaries
   depends_on:
   - name: performance
@@ -758,7 +758,7 @@ For Example:
     NOT tagged "primary"
 -   `*` would return all items
 
-## Display Tasks
+### Display Tasks
 
 Evergreen provides a way of grouping tasks into a single logical unit
 called a display task. These units are displayed in the UI as a single
@@ -786,18 +786,18 @@ must be present in the `tasks` array.
       - ".lint"
 ```
 
-## Stepback
+### Stepback
 
 Stepback is set to true if you want to stepback and test earlier commits
 in the case of a failing task. This can be set or unset at the
 top-level, and for individual tasks (in the task definition or for the
 task within a specific build variant).
 
-## OOM Tracker
+### OOM Tracker
 
 This is set to true at the top level if you\'d like to enable the OOM Tracker for your project.
 
-## Matrix Variant Definition
+### Matrix Variant Definition
 
 The matrix syntax is deprecated in favor of the
 [generate.tasks](https://github.com/evergreen-ci/evergreen/wiki/Project-Commands#generate-tasks)
@@ -817,13 +817,13 @@ combinations of operating system, python version, and compile flags. We
 could build a matrix like:
 
 ``` yaml
-# This is a simple matrix definition for a fake MongoDB python driver, "Mongython".
-# We have several test suites (not defined in this example) we would like to run
-# on combinations of operating system, python interpreter, and the inclusion of
-# python C extensions.
+## This is a simple matrix definition for a fake MongoDB python driver, "Mongython".
+## We have several test suites (not defined in this example) we would like to run
+## on combinations of operating system, python interpreter, and the inclusion of
+## python C extensions.
 
 axes:
-  # we test our fake python driver on Linux and Windows
+  ## we test our fake python driver on Linux and Windows
 - id: os
   display_name: "OS"
   values:
@@ -836,8 +836,8 @@ axes:
     display_name: "Windows 95"
     run_on: windows95-test
 
-  # we run our tests against python 2.6 and 3.0, along with
-  # external implementations pypy and jython
+  ## we run our tests against python 2.6 and 3.0, along with
+  ## external implementations pypy and jython
 - id: python
   display_name: "Python Implementation"
   values:
@@ -845,7 +845,7 @@ axes:
   - id: "python26"
     display_name: "2.6"
     variables:
-      # this variable will be used to tell the tasks what executable to run
+      ## this variable will be used to tell the tasks what executable to run
       pybin: "/path/to/26"
 
   - id: "python3"
@@ -863,7 +863,7 @@ axes:
     variables:
       pybin: "/path/to/jython"
 
-  # we must test our code both with and without C libraries
+  ## we must test our code both with and without C libraries
 - id: c-extensions
   display_name: "C Extensions"
   values:
@@ -871,7 +871,7 @@ axes:
   - id: "with-c"
     display_name: "With C Extensions"
     variables:
-      # this variable tells a test whether or not to link against C code
+      ## this variable tells a test whether or not to link against C code
       use_c: true
 
   - id: "without-c"
@@ -883,14 +883,14 @@ buildvariants:
 - matrix_name: "tests"
   matrix_spec: {os: "*", python: "*", c-extensions: "*"}
   exclude_spec:
-    # pypy and jython do not support C extensions, so we disable those variants
+    ## pypy and jython do not support C extensions, so we disable those variants
     python: ["pypy", "jython"]
     c-extensions: with-c
   display_name: "${os} ${python} ${c-extensions}"
   tasks : "*"
   rules:
-  # let's say we have an LDAP auth task that requires a C library to work on Windows,
-  # here we can remove that task for all windows variants without c extensions
+  ## let's say we have an LDAP auth task that requires a C library to work on Windows,
+  ## here we can remove that task for all windows variants without c extensions
   - if:
       os: windows
       c-extensions: false
@@ -904,7 +904,7 @@ combine them in a matrix definition. The equivalent set of matrix
 definitions would be much longer and harder to maintain if built out
 individually.
 
-### Axis Definitions
+#### Axis Definitions
 
 Axes and axis values are the building block of a matrix. Conceptually,
 you can imagine an axis to be a variable, and its axis values are
@@ -916,21 +916,21 @@ Axes are defined in their own root section of a project file:
 
 ``` yaml
 axes:
-- id: "axis_1"               # unique identifier
-  display_name: "Axis 1"     # OPTIONAL human-readable identifier
+- id: "axis_1"               ## unique identifier
+  display_name: "Axis 1"     ## OPTIONAL human-readable identifier
   values:
-  - id: "v1"               # unique identifier
-    display_name: "Value 1"  # OPTIONAL string for substitution into a variant display name (more on that later)
-    variables:               # OPTIONAL set of key-value pairs to update expansions
+  - id: "v1"               ## unique identifier
+    display_name: "Value 1"  ## OPTIONAL string for substitution into a variant display name (more on that later)
+    variables:               ## OPTIONAL set of key-value pairs to update expansions
       key1: "1"
       key2: "two"
-    run_on: "ec2_large"      # OPTIONAL string or array of strings defining which distro(s) to use
-    tags: ["1", "taggy"]     # OPTIONAL string or array of strings to tag the axis value
-    batchtime: 3600          # OPTIONAL how many minutes to wait before scheduling new tasks of this variant
-    modules: "enterprise"    # OPTIONAL string or array of strings for modules to include in the variant
-    stepback: false          # OPTIONAL whether to run previous commits to pinpoint a failure's origin (off by default)
+    run_on: "ec2_large"      ## OPTIONAL string or array of strings defining which distro(s) to use
+    tags: ["1", "taggy"]     ## OPTIONAL string or array of strings to tag the axis value
+    batchtime: 3600          ## OPTIONAL how many minutes to wait before scheduling new tasks of this variant
+    modules: "enterprise"    ## OPTIONAL string or array of strings for modules to include in the variant
+    stepback: false          ## OPTIONAL whether to run previous commits to pinpoint a failure's origin (off by default)
   - id: "v2"
-    # and so on...
+    ## and so on...
 ```
 
 During evaluation, axes are evaluated from *top to bottom*, so earlier
@@ -970,7 +970,7 @@ axes:
 
 Where the run_on fields will be evaluated when the matrix is parsed.
 
-### Matrix Variants
+#### Matrix Variants
 
 You glue those axis values together inside a variant matrix definition.
 In the example python driver configuration, we defined a matrix called
@@ -979,24 +979,24 @@ wanted to avoid testing. Formally, a matrix is defined like:
 
 ``` yaml
 buildvariants:
-- matrix_name: "matrix_1"            # unique identifier
-  matrix_spec:                       # a set of axis ids and axis value selectors to combine into a matrix
+- matrix_name: "matrix_1"            ## unique identifier
+  matrix_spec:                       ## a set of axis ids and axis value selectors to combine into a matrix
     axis_1: value
     axis_2:
     - v1
     - v2
     axis_3: .tagged_values
-  exclude_spec:                      # OPTIONAL one or an array of "matrix_spec" selectors for excluding combinations
+  exclude_spec:                      ## OPTIONAL one or an array of "matrix_spec" selectors for excluding combinations
     axis_2: v2
     axis_3: ["v5", "v6"]
-  display_name: "${os} and ${size}"  # string expanded with axis display_names (see below)
-  run_on: "ec2_large"                # OPTIONAL string or array of strings defining which distro(s) to use
-  tags: ["1", "taggy"]               # OPTIONAL string or array of strings to tag the resulting variants
-  batchtime: 3600                    # OPTIONAL how many minutes to wait before scheduling new tasks
-  modules: "enterprise"              # OPTIONAL string or array of strings for modules to include in the variants
-  stepback: false                    # OPTIONAL whether to run previous commits to pinpoint a failure's origin (off by default)
-  tasks: ["t1", "t2"]                # task selector or array of selectors defining which tasks to run, same as any variant definition
-  rules: []                          # OPTIONAL special cases to handle for certain axis value combinations (see below)
+  display_name: "${os} and ${size}"  ## string expanded with axis display_names (see below)
+  run_on: "ec2_large"                ## OPTIONAL string or array of strings defining which distro(s) to use
+  tags: ["1", "taggy"]               ## OPTIONAL string or array of strings to tag the resulting variants
+  batchtime: 3600                    ## OPTIONAL how many minutes to wait before scheduling new tasks
+  modules: "enterprise"              ## OPTIONAL string or array of strings for modules to include in the variants
+  stepback: false                    ## OPTIONAL whether to run previous commits to pinpoint a failure's origin (off by default)
+  tasks: ["t1", "t2"]                ## task selector or array of selectors defining which tasks to run, same as any variant definition
+  rules: []                          ## OPTIONAL special cases to handle for certain axis value combinations (see below)
 ```
 
 Note that fields like "modules" and "stepback" that can be defined by
@@ -1039,7 +1039,7 @@ exclude_spec:
   a4: .tagged_vals
 ```
 
-### The Rules Field
+#### The Rules Field
 
 Sometimes certain combinations of axis values may require special
 casing. The matrix syntax handles this using the `rules` field.
@@ -1073,20 +1073,20 @@ the form
 
 ``` yaml
 then:
-  add_tasks:                            # OPTIONAL a single task selector or list of task selectors
+  add_tasks:                            ## OPTIONAL a single task selector or list of task selectors
   - task_id
   - .tag
   - name: full_variant_task
     depends_on: etc
-  remove_tasks:                         # OPTIONAL a single task selector or list of task selectors
+  remove_tasks:                         ## OPTIONAL a single task selector or list of task selectors
   - task_id
   - .tag
-  set:                                  # OPTIONAL any axis_value fields (except for id and display_name)
+  set:                                  ## OPTIONAL any axis_value fields (except for id and display_name)
     tags: tagname
     run_on: special_snowflake_distro
 ```
 
-### Referencing Matrix Variants
+#### Referencing Matrix Variants
 
 Because generated matrix variant ids are not meant to be easily
 readable, the normal way of referencing them (e.g. in a `depends_on`
@@ -1121,14 +1121,14 @@ Multiple axis values will select multiple variants
 
 ``` yaml
 variant:
-  os: ".unix" # tag selector
+  os: ".unix" ## tag selector
   size: ["large", "small"]
 ```
 
 Note that the `rules` `if` field can only take these matrix-spec-style
 selectors, not tags, since rules can modify a variant's tags.
 
-### Matrix Tips and Tricks
+#### Matrix Tips and Tricks
 
 For more examples of matrix project files, check out \* [Test Matrix
 1](https://github.com/evergreen-ci/evergreen/blob/master/model/testdata/matrix_simple.yml)
@@ -1143,7 +1143,7 @@ into their resulting variants client-side. Run
 `evergreen evaluate --variant my_project_file.yml` to print out an
 evaluated version of the project.
 
-## Task Groups
+### Task Groups
 
 Task groups pin groups of tasks to sets of hosts. When tasks run in a
 task group on a host, they run serially, and the task directory is not
@@ -1246,7 +1246,7 @@ by tasks not in task groups. Tasks in a group will be displayed as
 separate tasks. Users can use display tasks if they wish to group the
 task group tasks.
 
-## Task Dependencies
+### Task Dependencies
 
 A task can be made to depend on other tasks by adding the depended on
 tasks to the task\'s depends_on field. The following additional
@@ -1299,7 +1299,7 @@ supported as a space-separated list. For example,
     variant: "A B C D"
 ```
 
-## Ignoring Changes to Certain Files
+### Ignoring Changes to Certain Files
 
 Some commits to your repository don't need to be tested. The obvious
 examples here would be documentation or configuration files for other
@@ -1310,10 +1310,10 @@ run tasks for commits that only change ignored files.
 
 ``` yaml
 ignore:
-    - "version.json" # don't schedule tests for changes to this specific file
-    - "*.md" # don't schedule tests for changes to any markdown files
-    - "*.txt" # don't schedule tests for changes to any txt files
-    - "!testdata/sample.txt" # EXCEPT for changes to this txt file that's part of a test suite
+    - "version.json" ## don't schedule tests for changes to this specific file
+    - "*.md" ## don't schedule tests for changes to any markdown files
+    - "*.txt" ## don't schedule tests for changes to any txt files
+    - "!testdata/sample.txt" ## EXCEPT for changes to this txt file that's part of a test suite
 ```
 
 In the above example, a commit that only changes `README.md` would not
@@ -1326,7 +1326,7 @@ Full gitignore syntax is explained
 be scheduled manually, and their tasks will still be scheduled on
 failure stepback.
 
-## Customizing Logging
+### Customizing Logging
 
 By default, tasks will log all output to Cedar buildlogger. You can
 override this behavior at the project or command level by log type
@@ -1382,14 +1382,14 @@ only apply the settings to that command. An example is:
     [...]
 ```
 
-## The Power of YAML
+### The Power of YAML
 
 YAML as a format has some built-in support for defining variables and
 using them. You might notice the use of node anchors and references in
 some of our project code. For a quick example, see:
 <http://en.wikipedia.org/wiki/YAML#Reference>
 
-## Command Failure Colors
+### Command Failure Colors
 
 Evergreen tasks can fail with different colors. By default failing tasks
 turn red, but there are 3 different modes.
@@ -1422,7 +1422,7 @@ based on its exit status, and then subsequent commands with different
 types can exit non-zero conditionally based on the contents of that
 file.
 
-## Set Task Status within Task
+### Set Task Status within Task
 
 The following endpoint was created to give tasks the ability to define
 their task end status, rather than relying on hacky YAML tricks to use
@@ -1449,7 +1449,7 @@ Example in a command:
           curl -d '{"status":"failed", "type":"setup", "desc":"this should be set"}' -H "Content-Type: application/json" -X POST localhost:2285/task_status
 ```
 
-## Task Fields Override Hierarchy
+### Task Fields Override Hierarchy
 
 The tasks\' specific fields will be taken into priority in the following
 order:

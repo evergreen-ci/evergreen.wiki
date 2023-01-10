@@ -1,3 +1,4 @@
+# Spruce: The New Evergreen UI
 
 Evergreen's UI has a few different levels of information for a given patch build. The level of hierarchy determines which information gets surfaced on the page. Although this is true to some extent in both the legacy UI and the new UI, the new UI strives to keep only information relevant to the current level on the page.
 

@@ -1,6 +1,4 @@
-# Evergreen Task Statuses 
-
-## Task Statuses
+# Task Statuses
 
 Evergreen's New UI has the following task statuses.  These statuses are described below. 
 > ![image](https://user-images.githubusercontent.com/94386332/176959251-0f71c73a-9c79-4c7b-909a-6869558142ac.png)

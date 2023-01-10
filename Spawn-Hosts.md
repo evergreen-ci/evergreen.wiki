@@ -1,16 +1,18 @@
+# Spawn Hosts
+
 If a test fails on a platform other than the one you develop on locally, you'll likely want to get access to a machine of that type in order to investigate the source of the failure. You can accomplish this using the spawn hosts feature of evergreen.
 
-### Making a distro "spawnable"
+## Making a distro "spawnable"
 
 Evergreen administrators can choose to make a distro available to users for spawning by checking the box on the distro configuration panel labeled *"Allow users to spawn these hosts for personal use"*
 
 Only distros backed by a provider that supports dynamically spinning up new hosts (static hosts, of course, do not) allow this option.
 
-### Spawning a Host
+## Spawning a Host
 
 Visit `/spawn` to view the spawn hosts control panel. Click on "Spawn Host" and choose the distro you want to spawn, and choose the key you'd like to use (or provide a new one).
 
-### Spawning a Host From a Task
+## Spawning a Host From a Task
 
 Alternately, for a task that ran on a distro where spawning is enabled, you will see a "Spawn..." or "Spawn Host" link on its task page. 
 

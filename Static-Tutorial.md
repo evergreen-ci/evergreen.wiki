@@ -1,3 +1,5 @@
+# Static Tutorial
+
 This tutorial will guide you through setting up a static localhost distro called 'localtestdistro', designed for use with [the Evergreen sample project](https://github.com/evergreen-ci/sample). This distro will allow you to run Evergreen tasks on your _local machine_.
 
 This tutorial assumes you've already installed Evergreen, set up your config file, and built the server, runner, and agent binaries.

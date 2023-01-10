@@ -1,6 +1,6 @@
 # Using Degraded Mode
 
-# Overview
+## Overview
 
 This document details the decisions to be made when deciding to degrade
 (ie. disable) certain functions of Evergreen. The intended audience is
@@ -22,11 +22,11 @@ Any changes to the service flags should be communicated to other
 superusers. If making a change that will be noticed by end-users (such
 as disabling task dispatch), the banner message should be set as well.
 
-# Services
+## Services
 
 The following are considerations for turning off specific services:
 
-## Task Dispatch
+### Task Dispatch
 
 Disabling task dispatch will prevent agents from getting new tasks and
 getting new agent binaries.
@@ -43,7 +43,7 @@ to start terminating hosts for being idle, because idle is defined as
 Enable task dispatch when the problem is fixed or will be fixed by
 getting a new agent revision.
 
-## Host Initialization
+### Host Initialization
 
 Disabling hostinit will prevent dynamic hosts from starting and will
 prevent started hosts from running their setup script. Static hosts and
@@ -61,7 +61,7 @@ Disable hostinit if:
 Enable hostinit when the system and the cloud provider are stable enough
 such that hosts can start and be set up correctly.
 
-## Monitoring
+### Monitoring
 
 Disabling the monitor will stop it from automatically cleaning up
 stranded tasks and stop it from terminating hosts.
@@ -78,7 +78,7 @@ Disable the monitor if:
 Enable the monitor when tasks and hosts are sufficiently stable. In
 general, the monitor should stay enabled.
 
-## Notifications
+### Notifications
 
 Disabling notifications will stop users from receiving emails about
 build and task status changes.
@@ -92,7 +92,7 @@ Disable notifications if:
 Enable notifications once emails can be delivered and are being sent in
 the correct quantities.
 
-## Alerts
+### Alerts
 
 Disabling alerts will stop admins from receiving emails about potential
 system issues.
@@ -107,7 +107,7 @@ Disable alerts if:
 Enable alerts once emails can be delivered and are being sent in the
 correct quantities.
 
-## Task Runner
+### Task Runner
 
 Disabling the taskrunner will prevent new hosts from getting agents
 started on them.
@@ -121,7 +121,7 @@ Disable the taskrunner if:
 Enable the taskrunner once hosts are reachable and the current agent
 revision is the correct one to put on hosts.
 
-## Repo Tracker
+### Repo Tracker
 
 Disabling the repotracker will prevent Evergreen from getting recent
 commits from Github.
@@ -136,7 +136,7 @@ Disable the repotracker if:
 Enable the repotracker once Github and the system are both stable and
 versions should be created again.
 
-## Scheduler
+### Scheduler
 
 Disabling the scheduler will prevent new tasks from being added to the
 task queues and will also prevent new hosts from starting.

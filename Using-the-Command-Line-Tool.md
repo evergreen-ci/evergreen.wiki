@@ -1,3 +1,5 @@
+# Using the Command-Line Tool
+
 How to set up and use the command-line tool
 ==
 

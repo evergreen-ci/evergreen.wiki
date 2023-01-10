@@ -1,4 +1,5 @@
 # Simple Configurations for Simple Projects
+
 Evergreen provides functionality to help simple projects easily create project configurations. Suitable projects are
 ones that use a single build/testing framework and does not rely on additional setup, testing infrastructure, or
 orchestration.

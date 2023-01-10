@@ -1,6 +1,8 @@
-# General Functionality
+# REST V2 Usage
 
-## A note on authentication
+## General Functionality
+
+### A note on authentication
 
 Many of the these REST endpoints do not require authentication to
 access, but some do. These will return a 404 if no authentication
@@ -9,12 +11,12 @@ incorrect. Use the \"user\" and \"api_key\" fields from the
 <https://evergreen.mongodb.com/settings> page to set two headers,
 [Api-User]{.title-ref} and [Api-Key]{.title-ref}.
 
-## Content Type and Communication
+### Content Type and Communication
 
 The API accepts and returns all results in JSON. Some resources also
 allow URL parameters to provide additional specificity to a request.
 
-## Errors
+### Errors
 
 When an error is encountered during a request, the API returns a JSON
 object with the HTTP status code and a message describing the error of
@@ -25,7 +27,7 @@ the form:
      "error": <error message>
     }
 
-## Pagination
+### Pagination
 
 API Routes that fetch many objects return them in a JSON array and
 support paging through subsets of the total result set. When there are
@@ -37,28 +39,28 @@ form:
 
     <http://<EVERGREEN_HOST>/rest/v2/path/to/resource?start_at=<pagination_key>&limit=<objects_per_page>; rel="prev"
 
-## Dates
+### Dates
 
 Date fields are returned and accepted in ISO-8601 UTC extended format.
 They contain 3 fractional seconds with a 'dot' separator.
 
-## Empty Fields
+### Empty Fields
 
 A returned object will always contain its complete list of fields. Any
 field that does not have an associated value will be filled with JSON\'s
 null value.
 
-# Resources
+## Resources
 
 The API has a series of implemented objects that it returns depending on
 the queried endpoint.
 
-## Task
+### Task
 
 The task is a basic unit of work understood by Evergreen. They usually
 comprise a suite of tests or generation of a set of artifacts.
 
-### Objects
+#### Objects
 
 **Task**
 
@@ -114,9 +116,9 @@ comprise a suite of tests or generation of a set of artifacts.
 | timed_out | boolean | Whether this task ended in a timeout         |
 
 
-### Endpoints
+#### Endpoints
 
-#### List Tasks By Build
+##### List Tasks By Build
 
     GET /builds/<build_id>/tasks
 
@@ -129,7 +131,7 @@ List all tasks within a specific build.
 | fetch_all_executions | boolean | Optional. Fetches previous executions of tasks if they are available                 |
 | fetch_parent_ids     | boolean | Optional. Fetches the parent display task ID for each returned execution task        |
 
-#### List Tasks By Project And Commit
+##### List Tasks By Project And Commit
 
     GET /projects/<project_name>/revisions/<commit_hash>/tasks
 
@@ -143,7 +145,7 @@ patch tasks)
 | variant   | string | Optional. Only return tasks within this variant                                      |
 | task_name | string | Optional. Only return tasks with this display name                                   |
 
-#### Get A Single Task
+##### Get A Single Task
 
     GET /tasks/<task_id>
 
@@ -153,7 +155,7 @@ Fetch a single task using its ID
 |--------------------|---------|-------------------------------------------|
 | fetch_all_executions | any  | Optional. Fetches previous executions of the task if they are available |
 
-#### Restart A Task
+##### Restart A Task
 
     POST /tasks/<task_id>/restart
 
@@ -164,14 +166,14 @@ finished.
 |--------------------|---------|-------------------------------------------|
 | failed_only | boolean | Optional. For a display task, restarts only failed execution tasks. When used with a non-display task, this parameter has no effect. |
 
-#### Abort A Task
+##### Abort A Task
 
     POST /tasks/<task_id>/abort
 
 Abort the task of the given ID. Can only be performed if the task is in
 progress.
 
-#### Change A Task\'s Execution Status
+##### Change A Task\'s Execution Status
 
     PATCH /tasks/<task_id> 
 
@@ -192,11 +194,11 @@ For example, to set activate the task and set its status priority to
       "priority": 100
     }
 
-## Task Annotations
+### Task Annotations
 
 Task Annotations give users more context about task failures.
 
-### Objects
+#### Objects
 
 **Annotation**
 
@@ -233,9 +235,9 @@ Task Annotations give users more context about task failures.
 | source           | source_object | The source of the edit            |
 | confidence_score | float32       | The confidence score of the issue |
 
-### Endpoints
+#### Endpoints
 
-#### Fetch Task Annotations
+##### Fetch Task Annotations
     GET /tasks/<task_id>/annotations  
 
     Returns a list containing the latest annotation for the given task, or null if there are no annotations.  
@@ -394,11 +396,11 @@ automatically. Example request body:
         "issue_key": "link-1234"
      }
 
-## Test
+### Test
 
 A test is a sub-operation of a task performed by Evergreen.
 
-### Objects
+#### Objects
 
 **Test**
 
@@ -421,9 +423,9 @@ A test is a sub-operation of a task performed by Evergreen.
 | url_raw  | string | URL of the unprocessed version of the logs file for this test            |
 | log_id   | string | Identifier of the logs corresponding to this test                        |
 
-### Endpoints
+#### Endpoints
 
-#### Get Tests From A Task
+##### Get Tests From A Task
 
     GET /tasks/<task_id>/tests
 
@@ -445,7 +447,7 @@ to see this format).
 | latest    | bool   | Optional. Return tests from the latest execution. Cannot be used with execution.                                                 |
 
 
-#### Get The Test Count From A Task
+##### Get The Test Count From A Task
 
     GET /tasks/<task_id>/tests/count
 
@@ -459,11 +461,11 @@ the given task.
 | execution | int  | Optional. The 0-based number corresponding to the execution of the task. Defaults to 0, meaning the first time the task was run. |
 
 
-## Manifest
+### Manifest
 
 A manifest is a representation of the modules associated with a version.
 
-### Objects
+#### Objects
 
 **Manifest**
 
@@ -487,19 +489,19 @@ A manifest is a representation of the modules associated with a version.
 | url      | string | The url to the GitHub API call to that specific commit. |
 
 
-### Endpoints
+#### Endpoints
 
-#### Get Manifest for Task
+##### Get Manifest for Task
 
     GET /tasks/<task_id>/manifest
 
 Fetch the manifest for a task using the task ID.
 
-## Host
+### Host
 
 The hosts resource defines a running machine instance in Evergreen.
 
-### Objects
+#### Objects
 
 **Host**
 
@@ -531,9 +533,9 @@ The hosts resource defines a running machine instance in Evergreen.
 | build_id      | string | Unique identifier for the build of the project that this task is run as part of       |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch All Hosts
+##### Fetch All Hosts
 
     GET /hosts
 
@@ -548,7 +550,7 @@ Returns a paginated list of all hosts in Evergreen
 | status   | string | Optional. A status of host to limit the results to                                   |
 
 
-#### Fetch Hosts Spawned By User
+##### Fetch Hosts Spawned By User
 
     GET /users/<user_id>/hosts
 
@@ -563,13 +565,13 @@ Returns a list of hosts spawned by the given user.
 | status   | string | Optional. A status of host to limit the results to                                   |
 
 
-#### Fetch Host By ID
+##### Fetch Host By ID
 
     GET /hosts/<host_id>
 
 Fetches a single host using its ID
 
-#### Spawn a Host
+##### Spawn a Host
 
     POST /hosts
 
@@ -584,7 +586,7 @@ Spawns a host. The host must be of a distro which is spawnable by users
 | `keyname` | string | [Key](#key) name to use         |
 
 
-#### Terminate Host with Given Host ID
+##### Terminate Host with Given Host ID
 
     POST /hosts/<host_id>/terminate
 
@@ -606,7 +608,7 @@ terminated
 All other response codes indicate errors; the response body can be
 parsed as a rest.APIError
 
-#### Change RDP Password of Host with Given Host ID
+##### Change RDP Password of Host with Given Host ID
 
     POST /hosts/<host_id>/change_password
 
@@ -629,7 +631,7 @@ parsed as a rest.APIError
 |--------------------|---------|-------------------------------------------|
 | rdp_pwd | string | New RDP password; must meet RDP password criteria as provided by Microsoft at: <https://technet.microsoft.com/en-us/library/cc786468(v=ws.10>).aspx and be between 6 and 255 characters long |
 
-#### Extend the Expiration of Host with Given Host ID
+##### Extend the Expiration of Host with Given Host ID
 
     POST /hosts/<host_id>/extend_expiration
 
@@ -655,11 +657,11 @@ parsed as a rest.APIError
 | add_hours | int  | Number of hours to extend expiration; not to exceed 168 |
 
 
-## Patch
+### Patch
 
 A patch is a manually initiated version submitted to test local changes.
 
-### Objects
+#### Objects
 
 **Patch**
 
@@ -690,9 +692,9 @@ A patch is a manually initiated version submitted to test local changes.
 | tasks | string\[\] | All tasks available to run on this build variant |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch Patches By Project
+##### Fetch Patches By Project
 
     GET /projects/<project_id>/patches
 
@@ -707,7 +709,7 @@ project
 | limit    | int    | Optional. The number of patches to be returned per page of pagination. Defaults to 100 |
 
 
-#### Fetch Patches By User
+##### Fetch Patches By User
 
     GET /users/<user_id>/patches
 
@@ -721,13 +723,13 @@ Returns a paginated list of all patches associated with a specific user
 | limit    | int    | Optional. The number of patches to be returned per page of pagination. Defaults to 100 |
 
 
-#### Fetch Patch By Id
+##### Fetch Patch By Id
 
     GET /projects/<project_id>/patches
 
 Fetch a single patch using its ID
 
-#### Get Patch Diff
+##### Get Patch Diff
 
     GET /patches/<patch_id>/raw
 
@@ -739,13 +741,13 @@ Fetch the raw diff for a patch
 |--------------------|---------|-------------------------------------------|
 | module | string | Optional. A module to get the diff for. Returns the empty string when no patch exists for the module. |
 
-#### Abort a Patch
+##### Abort a Patch
 
     POST /patches/<patch_id>/abort
 
 Aborts a single patch using its ID and returns the patch
 
-#### Configure/Schedule a Patch
+##### Configure/Schedule a Patch
 
     POST /patches/<patch_id>/configure  
 
@@ -776,13 +778,13 @@ Update the list of tasks that the specified patch will run. This works both for 
 
 Each variant object is of the format { "variant": "\<variant name\>", "tasks": ["task name"] }. This field is analogous in syntax and usage to the "buildvariants" field in the project's evergreen.yml file. Names of display tasks can be specified in the tasks array and will work as one would expect. For an already-scheduled patch, any new tasks in this array will be created, and any existing tasks not in this array will be unscheduled.  
 
-#### Restart a Patch
+##### Restart a Patch
 
     POST /patches/<patch_id>/restart
 
 Restarts a single patch using its ID then returns the patch
 
-#### Change Patch Status
+##### Change Patch Status
 
     PATCH /patches/<patch_id>
 
@@ -797,12 +799,12 @@ values
 | activated | bool | Optional. The activation status to set the patch to |
 
 
-## Build
+### Build
 
 The build resource represents the combination of a version and a
 buildvariant.
 
-### Objects
+#### Objects
 
 **Build**
 
@@ -841,27 +843,27 @@ buildvariant.
 | batchtime | int    | The batchtime defined for the variant, if provided, as defined [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants) |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch Build By Id
+##### Fetch Build By Id
 
     GET /builds/<build_id>
 
 Fetches a single build using its ID
 
-#### Abort a Build
+##### Abort a Build
 
     POST /builds/<build_id>/abort
 
 Aborts a single build using its ID then returns the build
 
-#### Restart a Build
+##### Restart a Build
 
     POST /builds/<build_id>/restart
 
 Restarts a single build using its ID then returns the build
 
-#### Change Build Status
+##### Change Build Status
 
     PATCH /builds/<build_id>
 
@@ -876,11 +878,11 @@ values
 | activated | bool | Optional. Set to true to activate, and false to deactivate the build. |
 
 
-## Version
+### Version
 
 A version is a commit in a project.
 
-### Objects
+#### Objects
 
 **Version**
 
@@ -901,27 +903,27 @@ A version is a commit in a project.
 | `activated`             | boolean or null | Will be null for versions created before this field was added.                                                                                                                                                                                                       |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch Version By Id
+##### Fetch Version By Id
 
     GET /versions/<version_id>
 
 Fetches a single version using its ID
 
-#### Abort a Version
+##### Abort a Version
 
     POST /versions/<version_id>/abort
 
 Aborts a single version using its ID then returns the version
 
-#### Restart a Version
+##### Restart a Version
 
     POST /versions/<version_id>/restart
 
 Restarts a single version using its ID then returns the version
 
-#### Activate or Deactivate a Version
+##### Activate or Deactivate a Version
 
     PATCH /versions/<version_id>
 
@@ -934,7 +936,7 @@ Activate or deactivates a given version. Does not return the version.
 | activated | bool | Required. Will activate the version if true and deactivate if false. |
 
 
-#### Get Builds From A Version
+##### Get Builds From A Version
 
     GET /versions/<version_id>/builds
 
@@ -950,7 +952,7 @@ Fetches a list of builds associated with a version
 Returns a list of
 [Builds](https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage#build).
 
-#### Create a New Version
+##### Create a New Version
 
     PUT /versions
 
@@ -971,11 +973,11 @@ the request, rather than retrieved from the repo.
 
 Returns the version object that was created
 
-## Project
+### Project
 
 A project corresponds to a single repository.
 
-### Objects
+#### Objects
 
 **Project**
 
@@ -1082,9 +1084,9 @@ A project corresponds to a single repository.
 | target | interface{} |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch all Projects
+##### Fetch all Projects
 
     GET /projects
 
@@ -1100,7 +1102,7 @@ omitted.
 | limit    | int    | Optional. The number of projects to be returned per page of pagination. Defaults to 100 |
 
 
-#### Get A Project
+##### Get A Project
 
     GET /projects/<project_id>
 
@@ -1117,7 +1119,7 @@ see instead the \"Copy Project Variables\" route.
 | includeProjectConfig | bool | Optional. Setting to true will return the merged result of the project and the config properties set in the project YAML. Defaults to false |
 
 
-#### Modify A Project
+##### Modify A Project
 
     PATCH /projects/<project_id>
 
@@ -1128,7 +1130,7 @@ the commit queue if specified. For lists, if there is a complementary
 while the \"delete\" field indicates items to be deleted. Otherwise, the
 given list will overwrite the original list.
 
-#### Copy a Project 
+##### Copy a Project 
 
     POST /projects/<project_id>/copy?new_project=<new_project_id>
 
@@ -1141,7 +1143,7 @@ required.
 Project variables, aliases, and subscriptions also copied. Returns the
 new project (but not variables/aliases/subscriptions).
 
-#### Copy Variables to an Existing Project
+##### Copy Variables to an Existing Project
 
     POST /projects/<source_project>/copy/variables
 
@@ -1168,7 +1170,7 @@ that overlap.
 if `dry_run` is not set, the copy is completed, and variables could be
 overwritten.
 
-#### Get Versions For A Project
+##### Get Versions For A Project
 
     GET /projects/<project_id>/versions
 
@@ -1206,7 +1208,7 @@ start as query parameters to support legacy behavior).
 | `builds`                | \[\]APIBuild    | List of builds for the version (only populated if include_builds is set). If include_tasks is set, then the task_cache is populated. |
 
 
-#### Get Tasks For A Project
+##### Get Tasks For A Project
 
     GET /projects/<project_id>/tasks/<task_name>
 
@@ -1222,7 +1224,7 @@ task name rather than a task ID is passed into the URL.
 | start_at      | int    | Optional. The version order number to start returning results after.    |
 | build_variant | string | If set, will only include tasks that have run on this build variant.    |
 
-#### Get Execution Info for a Task
+##### Get Execution Info for a Task
 
     GET /projects/<project_id>/task_executions
 
@@ -1246,7 +1248,7 @@ Parameters should be passed into the JSON body.
 | num_completed  | int | The number of completed executions for the task/variant pair within the given interval. |
 
 
-#### Rotate Variables
+##### Rotate Variables
 
     PUT /projects/variables/rotate
 
@@ -1291,7 +1293,7 @@ this route is legacy, and is no longer supported.
 | build_variants | Array of strings             | The deduplicated display names for all the build variants in the rows parameter                                                                                                                              |
 
 
-### Objects
+#### Objects
 
 **BuildList**
 
@@ -1323,14 +1325,14 @@ Returns a list of parameters for the project.
 | value | string | The default value of the parameter. |
 
 
-#### Put A Project
+##### Put A Project
 
     PUT /projects/<project_id>
 
 Create a new project with the given project ID. Restricted to super
 users.
 
-#### Check Project Alias Results
+##### Check Project Alias Results
 
     GET /projects/test_alias?version=<version_id>&alias=<alias>&include_deps=<true|false>  
 
@@ -1345,19 +1347,19 @@ Checks a specified project alias in a specified project against an Evergreen con
 |include_deps     |boolean  |Optional. If true, will also select the tasks that are dependencies of the selected tasks, even if they do not match the alias definition. Defaults to false.    
 
 
-### Distro 
+#### Distro 
 
 A distro is an Evergreen host type. This isn't necessarily a Linux distribution - Mac and Windows host types are other possibilities.  
 
-#### Objects
+##### Objects
 
     GET /distros
 
 Fetches distros defined in the system.
 
-## Key
+### Key
 
-### Objects
+#### Objects
 
 **Key**
 
@@ -1367,9 +1369,9 @@ Fetches distros defined in the system.
 | key  | string | The public key, (e.g: \'ssh-rsa \...\') |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch Current User\'s SSH Public Keys
+##### Fetch Current User\'s SSH Public Keys
 
     GET /keys
 
@@ -1378,7 +1380,7 @@ Api-User and Api-Key headers) as an array of Key objects.
 
 If the user has no public keys, expect: \[\]
 
-#### Add a Public Key to the Current User
+##### Add a Public Key to the Current User
 
     POST /keys
 
@@ -1397,7 +1399,7 @@ added, and the route will return status code 400 Bad Request.
 
 Any other status code indicates that the key was not successfully added.
 
-#### Delete A Specified Public Key from the Current User
+##### Delete A Specified Public Key from the Current User
 
     DELETE /keys/{key_name}
 
@@ -1412,11 +1414,11 @@ code 400 Bad Request will be returned.
 
 Any other code indicates that the public key was not deleted
 
-## Status
+### Status
 
 Status
 
-### Objects
+#### Objects
 
 **APICLIUpdate**
 
@@ -1443,9 +1445,9 @@ Status
 | url  | string | URL where the binary can be fetched                |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch CLI Client Version
+##### Fetch CLI Client Version
 
     GET /status/cli_version
 
@@ -1455,7 +1457,7 @@ If you cannot find an endpoint, it may not be documented here. Check the
 defined endpoints in evergreen source:
 <https://github.com/evergreen-ci/evergreen/blob/master/rest/route/service.go>
 
-## Status Message
+### Status Message
 
     GET /admin/banner
 
@@ -1464,13 +1466,13 @@ defined endpoints in evergreen source:
       "theme": "warning"
     }
 
-## TaskStats
+### TaskStats
 
 Task stats are aggregated task execution statistics for a given project.
 The statistics can be grouped by time period and by task, variant,
 distro combinations.
 
-### Objects
+#### Objects
 
 **TaskStats**
 
@@ -1490,9 +1492,9 @@ distro combinations.
 | `avg_duration_success` | float  | The average duration, in seconds, of the tasks that passed during the target period.                      |
 
 
-### Endpoints
+#### Endpoints
 
-#### Fetch the Task Stats for a project
+##### Fetch the Task Stats for a project
 
     GET /projects/<project_id>/task_stats  
 
@@ -1512,11 +1514,11 @@ Returns a paginated list of task stats associated with a specific project filter
 |start_at        |string                                |Optional. The identifier of the task stats to start at in the pagination    
 |limit           |int                                   |Optional. The number of task stats to be returned per page of pagination. Defaults to 1000.  
 
-### TaskReliability 
+#### TaskReliability 
 
 Task Reliability success scores are aggregated task execution statistics for a given project. Statistics can be grouped by time period (days) and by task, variant, distro combinations.  The score is based on the lower bound value of a `Binomial proportion confidence interval <https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval>`_.  In this case, the equation is a `Wilson score interval <https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson%20score%20interval%20with%20continuity%20correction>`_:  |Wilson score interval with continuity correction|   In statistics, a binomial proportion confidence interval is a confidence interval for the probability of success calculated from the outcome of a series of success–failure experiments (Bernoulli trials). In other words, a binomial proportion confidence interval is an interval estimate of a success probability p when only the number of experiments n and the number of successes nS are known.  The advantage of using a confidence interval of this sort is that the computed value takes the number of test into account. The lower the number of test, the greater the margin of error. This results in a lower success rate score for the cases where there are fewer test results.  During the evaluation of this algorithm, 22 consecutive test passes are required before a success  score of .85 is reached (with a significance level / α of ``0.05`).  
 
-#### Objects
+##### Objects
 
 |Name                 |Type       |Description    
 |---------------------|-----------|-----------------------------------------------------
@@ -1534,9 +1536,9 @@ Task Reliability success scores are aggregated task execution statistics for a g
 |avg_duration_success |float      |The average duration, in seconds, of the tasks that passed during the target period.    
 |success_rate         |float      |The success rate score calculated over the time span, grouped by time period and distro, variant or task. The value ranges from 0.0 (total failure) to 1.0 (total success).  
 
-#### Endpoints 
+##### Endpoints 
 
-##### Fetch the Task Reliability score for a project
+###### Fetch the Task Reliability score for a project
 
     GET /projects/<project_id>/task_reliability
 
@@ -1560,7 +1562,7 @@ specific project filtered and grouped according to the query parameters.
 | `limit`          | int                                   | Optional. The number of task stats to be returned per page of pagination. Defaults to 1000.                                                                                                                                                                           |
 
 
-#### Examples
+##### Examples
 
 Get the current daily task reliability score.
 
@@ -1592,12 +1594,12 @@ Project is mongodb-mongo-master, task is lint. Assuming today is
     GET /projects/mongodb-mongo-master/task_reliability?tasks=lint&after_date=2019-03-15&group_num_days=7
     GET /projects/mongodb-mongo-master/task_reliability?tasks=lint&after_date=2019-03-15&group_num_days=28
 
-## Notifications
+### Notifications
 
 Create custom notifications for email, slack, JIRA comments, and JIRA
 issues.
 
-### Objects
+#### Objects
 
 **Email**
 
@@ -1677,14 +1679,14 @@ issues](https://docs.atlassian.com/software/jira/docs/api/REST/7.6.1/#api/2/issu
 This corresponds with the documentation in the [JIRA API for adding
 comments](https://docs.atlassian.com/software/jira/docs/api/REST/7.6.1/#api/2/issue-addComment).
 
-### Endpoints
+#### Endpoints
 
     POST /notifications/<type>
 
 The type can be \"email\", \"slack\", \"jira_issue\", or
 \"jira_comment\".
 
-## Permissions
+### Permissions
 
     GET /permissions
 
@@ -1718,9 +1720,9 @@ granted to users. The format is :
        ]
     }
 
-## Users
+### Users
 
-### Endpoints
+#### Endpoints
 
 Give Permissions to User
 
@@ -1776,7 +1778,7 @@ The format of the body is:
         }
     }
 
-#### Delete User Permissions ``````````\`
+##### Delete User Permissions ``````````\`
 
     DELETE /users/<user_id>/permissions
 
@@ -1798,14 +1800,14 @@ security to modify roles. The format of the body is: :
 -   resource_id - the resource ID for which to delete permissions.
     Required unless deleting all permissions.
 
-#### Get Users for Role
+##### Get Users for Role
 
     GET /roles/<role_id>/users
 
 Gets a list of users for the specified role. The format of the response
 is: :: { \"users\": \[\"list\", \"of\", \"users\"\] } :
 
-#### Give Roles to User
+##### Give Roles to User
 
     POST /users/<user_id>/roles
 
@@ -1825,7 +1827,7 @@ user have security to modify roles. The format of the body is: :
     the user. By default, specifying a user that does not exist will
     error
 
-#### Offboard User
+##### Offboard User
 
     POST /users/offboard_user
 

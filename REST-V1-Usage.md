@@ -1,25 +1,9 @@
-Evergreen REST API v1
+# Evergreen REST API v1
 ----------
 
-*Note*: For the REST v2 API documentation, please see [REST V2 Usage](https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage).
+*Note*: For the REST v2 API documentation, please see [REST V2 Usage](REST-V2-Usage).
 
-### Contents
-
-  - [A note on authentication](#a-note-on-authentication)
-  - [Retrieve a list of active projects](#retrieve-a-list-of-active-projects)
-  - [Retrieve info on a particular project](#retrieve-info-on-a-particular-project)
-  - [Retrieve the most recent revisions for a particular project](#retrieve-the-most-recent-revisions-for-a-particular-project)
-  - [Retrieve a version with passing builds](#retrieve-a-version-with-passing-builds)
-  - [Retrieve info on a particular version](#retrieve-info-on-a-particular-version)
-  - [Retrieve info on a particular version by its revision](#retrieve-info-on-a-particular-version-by-its-revision)
-  - [Activate a particular version](#activate-a-particular-version)
-  - [Retrieve the status of a particular version](#retrieve-the-status-of-a-particular-version)
-  - [Retrieve info on a particular build](#retrieve-info-on-a-particular-build)
-  - [Retrieve the status of a particular build](#retrieve-the-status-of-a-particular-build)
-  - [Retrieve info on a particular task](#retrieve-info-on-a-particular-task)
-  - [Retrieve the status of a particular task](#retrieve-the-status-of-a-particular-task)
-
-#### A note on authentication
+## A note on authentication
 
 Most of the these REST endpoints do not require authentication to access.
 However, if the task, build, version, etc. that you are attempting to access is part of a private project, auth information is required to access.
@@ -28,22 +12,22 @@ Attempts to load private pages with a public REST call receive a 302 FOUND respo
 The simplest way to do this is to use your `user` and `api_key` fields from the Settings page.
 Authenticated REST access requires setting two headers, `Api-User` and `Api-Key`.
 
-##### Example
+### Example
 
 ```bash
     curl -H Api-User:my.name -H Api-Key:21312mykey12312 https://evergreen.example.com/rest/v1/projects/my_private_project
 ```
-#### Retrieve a list of active project IDs
+## Retrieve a list of active project IDs
 
     GET /rest/v1/projects
 
 _Note that you must use API credentials to see private projects._
 
-##### Request
+### Request
 
     curl https://localhost:9090/rest/v1/projects
 
-##### Response
+### Response
 
 ```json
 {
@@ -55,17 +39,17 @@ _Note that you must use API credentials to see private projects._
 }
 ```
 
-#### Retrieve info on a particular project
+## Retrieve info on a particular project
 
     GET /rest/v1/projects/{project_id}
 
 _Note that you must use API credentials to see private projects._
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/projects/mci
 
-##### Response
+### Response
 
 ```json
 {
@@ -86,15 +70,15 @@ _Note that you must use API credentials to see private projects._
 }
 ```
 
-#### Retrieve the most recent revisions for a particular project
+## Retrieve the most recent revisions for a particular project
 
     GET /rest/v1/projects/{project_id}/versions
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/projects/mongodb-mongo-master/versions
 
-##### Response
+### Response
 
 ```json
 {
@@ -131,22 +115,22 @@ _Note that you must use API credentials to see private projects._
 }
 ```
 
-#### Retrieve a version with passing builds
+## Retrieve a version with passing builds
 
     GET /rest/v1/projects/{project_id}/last_green?{variants}
 
-##### Parameters
+### Parameters
 
 This endpoint requires a query string listing the variants the user would like to ensure are passing.
 Each variant is provided as a separate field (field values are not required: `?rhel55&osx-1010` is equivalent to `?rhel55=1&osx-1010=1`).
 
 At least one variant is required.
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/projects/mongodb-mongo-master/last_green?rhel55=1&rhel62=1
 
-##### Response
+### Response
 
 The project's most recent version for which the variants provided in the query string are completely successful (i.e. "green").
 The response contains the [entire version document](#retrieve-info-on-a-particular-version).
@@ -154,7 +138,7 @@ The response contains the [entire version document](#retrieve-info-on-a-particul
 
 
 
-#### Retrieve info on a particular version by its revision
+## Retrieve info on a particular version by its revision
 
     GET /rest/v1/projects/{project_id}/revisions/{revision}
      
@@ -164,11 +148,11 @@ The response contains the [entire version document](#retrieve-info-on-a-particul
 
 _Note that the revision is equivalent to the git hash._
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/projects/mongodb-mongo-master/revisions/d477da53e119b207de45880434ccef1e47084652
 
-##### Response
+### Response
 
 ```json
 {
@@ -206,15 +190,15 @@ _Note that the revision is equivalent to the git hash._
 }
 ```
 
-#### Retrieve info on a particular version
+## Retrieve info on a particular version
 
     GET /rest/v1/versions/{version_id}
       
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/versions/mongodb_mongo_master_d477da53e119b207de45880434ccef1e47084652
 
-##### Response
+### Response
 
 ```json
 {
@@ -252,35 +236,35 @@ _Note that the revision is equivalent to the git hash._
 }
 ```
 
-#### Retrieve the YAML configuration for a specific version 
+## Retrieve the YAML configuration for a specific version 
 
     GET /rest/v1/versions/{version_id}/config
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/versions/mongodb_mongo_master_d477da53e119b207de45880434ccef1e47084652/config
 
-##### Response
+### Response
 
 The contents of the YAML config for the specified version will be sent back in the body of the request, using
 the header `Content-Type: application/x-yaml`.
 
 
-#### Activate a particular version
+## Activate a particular version
 
     PATCH /rest/v1/versions/{version_id}
 
-##### Input
+### Input
 
 Name      | Type | Description
 --------- | ---- | -----------
 activated | bool | **Optional**. Activates the version when `true`, and deactivates the version when `false`. Does nothing if the field is omitted.
 
-##### Request
+### Request
 
     curl -X PATCH https://evergreen.example.com/rest/v1/versions/mongodb_mongo_master_d477da53e119b207de45880434ccef1e47084652 -d '{"activated": false}' -H Api-User:my.name -H Api-Key:21312mykey12312
 
-##### Response
+### Response
 
 ```json
 {
@@ -318,22 +302,22 @@ activated | bool | **Optional**. Activates the version when `true`, and deactiva
 }
 ```
 
-#### Retrieve the status of a particular version
+## Retrieve the status of a particular version
 
     GET /rest/v1/versions/{version_id}/status
 
-##### Parameters
+### Parameters
 
 Name    | Type   | Default | Description
 ------- | ------ | ------- | -----------
 groupby | string | tasks   | Determines how to key into the task status. For `tasks` use `task_name.build_variant`, and for `builds` use `build_variant.task_name`.
 
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/versions/mongodb_mongo_master_d477da53e119b207de45880434ccef1e47084652/status
 
-##### Response
+### Response
 
 ```json
 {
@@ -354,11 +338,11 @@ groupby | string | tasks   | Determines how to key into the task status. For `ta
 }
 ```
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/versions/mongodb_mongo_master_d477da53e119b207de45880434ccef1e47084652/status?groupby=builds
 
-##### Response
+### Response
 
 ```json
 {
@@ -379,15 +363,15 @@ groupby | string | tasks   | Determines how to key into the task status. For `ta
 }
 ```
 
-#### Retrieve info on a particular build
+## Retrieve info on a particular build
 
     GET /rest/v1/builds/{build_id}
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/builds/mongodb_mongo_master_linux_64_d477da53e119b207de45880434ccef1e47084652_14_07_22_17_02_09
 
-##### Response
+### Response
 
 ```json
 {
@@ -420,15 +404,15 @@ groupby | string | tasks   | Determines how to key into the task status. For `ta
 }
 ```
 
-#### Retrieve the status of a particular build
+## Retrieve the status of a particular build
 
     GET /rest/v1/builds/{build_id}/status
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/builds/mongodb_mongo_master_linux_64_d477da53e119b207de45880434ccef1e47084652_14_07_22_17_02_09/status
 
-##### Response
+### Response
 
 ```json
 {
@@ -446,15 +430,15 @@ groupby | string | tasks   | Determines how to key into the task status. For `ta
 }
 ```
 
-#### Retrieve info on a particular task
+## Retrieve info on a particular task
 
     GET /rest/v1/tasks/{task_id}
 
-##### Request
+### Request
 
     curl https://evergreen.example.com/rest/v1/tasks/mongodb_mongo_master_linux_64_7ffac7f351b80f84589349e44693a94d5cc5e14c_14_07_22_13_27_06_aggregation_linux_64
 
-##### Response
+### Response
 
 ```json
 {
@@ -508,15 +492,15 @@ groupby | string | tasks   | Determines how to key into the task status. For `ta
 }
 ```
 
-#### Retrieve the status of a particular task
+## Retrieve the status of a particular task
 
     GET /rest/v1/tasks/{task_id}/status
 
-##### Request
+### Request
 
     curl https://evergreen.example.com//rest/v1/tasks/mongodb_mongo_master_linux_64_7ffac7f351b80f84589349e44693a94d5cc5e14c_14_07_22_13_27_06_aggregation_linux_64/status
 
-##### Response
+### Response
 
 ```json
 {
