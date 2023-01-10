@@ -236,7 +236,7 @@ Fields:
     under this list, also demonstrated in the example above.
 -   `batchtime`: interval of time in minutes that Evergreen should wait
     before activating this variant. The default is set on the project
-    settings page. This can also be set for individual tasks.
+    settings page. This can also be set for individual tasks. Only applies to tasks from mainline commits.
 -   `activate`: by default, we\'ll activate if the whole version is
     being activated or if batchtime specifies it should be activated. If
     we instead want to activate immediately, then set activate to true.
@@ -248,7 +248,7 @@ Fields:
     such as `@daily` (reference
     [cron](https://godoc.org/github.com/robfig/cron) for more examples),
     but [does not accept intervals.]{.title-ref} (i.e.
-    `@every <duration>`).
+    `@every <duration>`). Only applies to tasks from mainline commits.
 -   `task_group`: a [task
     group](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#task-groups)
     may be defined directly inline or using YAML aliases on a build
