@@ -434,13 +434,10 @@ allow a number of the settings detailed above to also be specified in
 the project yaml alongside the settings that are specified in [\'Project
 Configuration
 Files\'](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files).
-Settings defined on the project page will take precedence over those
+Evergreen will merge the aliases in the project page, repo page, then the yaml to look for aliases. In case of duplicate aliases, the aliases defined on the project page will take precedence over those
 defined in the yaml. If a project is configured to use repo level
 settings, the merged result of the project page and repo settings will
-be what takes precedence over the yaml properties. If something is set
-for a given setting on the project page, it must be removed before a
-project\'s runtime configuration reflects what is defined in the project
-yaml.
+be what takes precedence over the yaml properties.
 
 Below shows example configurations for these settings that can be
 included within the project yaml and the configuration structure
