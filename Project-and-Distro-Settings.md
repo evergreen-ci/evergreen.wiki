@@ -434,7 +434,7 @@ allow a number of the settings detailed above to also be specified in
 the project yaml alongside the settings that are specified in [\'Project
 Configuration
 Files\'](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files).
-Evergreen will merge the aliases in the project page, repo page, then the yaml to look for aliases. In case of duplicate aliases, the aliases defined on the project page will take precedence over those
+Evergreen will merge the settings in the project page, repo page, then the yaml. In case of duplicates, like aliases with the same names, the ones defined on the project page will take precedence over those
 defined in the yaml. If a project is configured to use repo level
 settings, the merged result of the project page and repo settings will
 be what takes precedence over the yaml properties.
