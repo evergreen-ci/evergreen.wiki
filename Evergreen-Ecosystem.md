@@ -3,6 +3,11 @@
 This is a list of libraries which Evergreen depends on and other tools and services
 which Evergreen tasks may use or interact with.
 
+# From Other CI Systems
+You can start an Evergreen patch from other CI systems.
+* [evergreen-ci/action](https://github.com/evergreen-ci/action) for GitHub Actions
+* [evergreen-ci/drone](https://github.com/evergreen-ci/drone/) for Drone.
+
 ## Applications (Go)
 * [barque](https://github.com/evergreen-ci/barque) is a service that supports release
   focusing initially on linux repository publishing, and eventually package signing, 
