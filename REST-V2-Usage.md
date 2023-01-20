@@ -96,6 +96,7 @@ comprise a suite of tests or generation of a set of artifacts.
 | `expected_duration_ms` | int           | Number of milliseconds expected for this task to execute                                                                                                                                                                                                             |
 | `previous_executions`  | \[Task\]      | Contains previous executions of the task if they were requested, and available. May be empty.                                                                                                                                                              |
 | `parent_task_id`       | string        | The ID of the task\'s parent display task, if requested and available                                                                                                                                                                                      |
+| ` artifacts`           | \[File\]      | The list of artifacts associated with the task.
 
 **Logs**
 
@@ -115,6 +116,13 @@ comprise a suite of tests or generation of a set of artifacts.
 | desc      | string  | Description of the final status of this task |
 | timed_out | boolean | Whether this task ended in a timeout         |
 
+**File**
+| Name             | Type    | Description                                               |
+|------------------|---------|-----------------------------------------------------------|
+| name             | string  | Human-readable name of the file                           |
+| link             | string  | Link to the file                                          |
+| visibility       | string  | Determines who can see the file in the UI                 |
+| ignore_for_fetch | boolean | When true, these artifacts are excluded from reproduction |
 
 #### Endpoints
 
