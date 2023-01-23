@@ -1257,6 +1257,9 @@ parameters are available:
 -   `status` - string (default: \"success\"). One of \[\"success\",
     \"failed\", or \"*\"\]. \"*\" includes any finished status as well
     as when the task is blocked.
+-   `variant` - string (by default, uses existing variant). Can specify a 
+     variant for the dependency to exist in, or \"*\" will depend on the task
+     for all matching variants.
 -   `patch_optional` - boolean (default: false). If true the dependency
     will only exist when the depended on task is present in the version
     at the time the dependent task is created. The depended on task will
