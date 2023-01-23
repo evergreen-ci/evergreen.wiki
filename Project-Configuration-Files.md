@@ -189,6 +189,8 @@ buildvariants:
   - name: passing_test
     depends_on: 
     - name: compile
+    - name: passing_test
+      variant: osx-108
     exec_timeout_secs: 20
     priority: 10
     batchtime: 20 // overrides build variant batchtime of 60
@@ -233,7 +235,7 @@ Fields:
     batchtime/cron/activate (defined below), which will overwrite all
     other defaults. We can also [define when a task will
     run](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#limiting-when-a-task-will-run)
-    under this list, also demonstrated in the example above.
+    under this list or [add dependencies](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#task-dependencies), also demonstrated in the example above.
 -   `batchtime`: interval of time in minutes that Evergreen should wait
     before activating this variant. The default is set on the project
     settings page. This can also be set for individual tasks. Only applies to tasks from mainline commits.
