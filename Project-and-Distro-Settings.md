@@ -427,7 +427,7 @@ that all execute independently:
         with the tunable planner and is the only dispatcher that can
         handle dependencies have not yet been satisfied.
 
-## Version Control
+# Version Control
 
 Enabling version control for configurations on the project page will
 allow a number of the settings detailed above to also be specified in
@@ -441,10 +441,12 @@ Below shows example configurations for these settings that can be
 included within the project yaml and the configuration structure
 associated with each setting.
 
-### Aliases
+## Aliases
 
 [View setting
 definition](https://github.com/evergreen-ci/evergreen/wiki/Project-and-Distro-Settings#aliases)
+
+### Patch Aliases
 
 ``` yaml
 patch_aliases:
@@ -458,21 +460,37 @@ patch_aliases:
     parameters:
         - key: "myParam"
         - value: "defaultValue"
+```
 
+### Commit Queue Aliases
+
+``` yaml
 commit_queue_aliases:
   - variant: "^ubuntu1604$"
     task: "^smoke-test$"
+```
 
+### PR Aliases
+
+``` yaml
 github_pr_aliases:
   - variant: "^lint$"
     task: "^generate-lint$"
+```
 
+### Git Tag Aliases
+
+``` yaml
 git_tag_aliases:
     git_tag: "v*"
     remote_path: ""
     variant_tags: ["pr_check_all"]
     task_tags: ["pr_check"]
+```
 
+### GitHub Checks Aliases
+
+``` yaml
 github_checks_aliases:
  - variant: "^ubuntu1604$"
    task: "^test.*$"
