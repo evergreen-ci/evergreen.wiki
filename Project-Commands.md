@@ -903,8 +903,8 @@ Using the s3.put command in this uploads multiple files to an s3 bucket.
 Each file is displayed in evergreen as the file's name prefixed with the
 `display_name` field. Each file is uploaded to a path made of the local
 file's name, in this case whatever matches the `*.tgz`, prefixed with
-what is set as the `remote_file` field. To preserve the original folder 
-structure, use the `preserve_path` field. The filter uses the same
+what is set as the `remote_file` field (or, to preserve the original folder 
+structure, use the `preserve_path` field). The filter uses the same
 specification as gitignore when matching files. In this way, all files
 that would be marked to be ignored in a gitignore containing the lines
 `slow_tests/coverage/*.tgz` and `fast_tests/coverage/*.tgz` are uploaded
