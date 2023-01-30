@@ -194,7 +194,20 @@ evergreen finalize-patch -i <patch_id>
 ```
 Finalizing a patch actually creates and schedules and tasks. Before this the patch only exists as a patch "intent". You can finalize a patch either by passing --finalize or -f or by clicking the "Schedule Patch" button in the UI of an un-finalized patch.
 
+To create a patch and add module changes in one command:
+```
+evergreen patch --include-modules
+```
+This will attempt to add changes for each module that your project supports. This flag will prompt you to provide your local absolute path to the module, and it will be stored in your evergreen.yml file. For example:
+```
+projects:
+    - name: my_favorite_project
+      module_paths:
+        my_favorite_module: /Users/first.last/go/src/github.com/my_favorite/module
+```
 
+We will then check that directory for changes, confirm them with you, and add them to the patch if confirmed. If there are modules you don’t want to include you can skip them and still continue to check others, or if there are no changes we’ll skip them automatically.
+(Note: we won’t set this path for you if you have disable_auto_defaulting set in your evergreen.yml, in which case you will need to add it manually, following the format above.)
 
 To add changes to a module on top of an existing  patch:
 
