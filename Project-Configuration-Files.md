@@ -1151,7 +1151,7 @@ Task groups pin groups of tasks to sets of hosts. When tasks run in a
 task group, the task directory is not removed between tasks, which
 allows tasks in the same task group to share state, which can be useful
 for purposes such as reducing the amount of time running expensive
-setup and teardown.
+setup and teardown for every single task.
 
 A task group contains arguments to set up and tear down both the entire
 group and each individual task. Tasks in a task group will not run the `pre`
