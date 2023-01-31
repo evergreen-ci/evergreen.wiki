@@ -1149,18 +1149,18 @@ evaluated version of the project.
 
 Task groups pin groups of tasks to sets of hosts. When tasks run in a
 task group, the task directory is not removed between tasks, which
-allows tasks in the same task group to share state.
+allows tasks in the same task group to share state, which can be useful
+for purposes such as reducing the amount of time running expensive
+setup and teardown.
 
-Tasks in project configurations can be grouped within a task_group. A
-task_group contains arguments to set up and tear down both the entire
-group and each test. Evergreen will run the task group setup and teardown
-instead of the top-level pre and post blocks in the yaml file. An
-additional argument specifies the number of hosts on which to run this
-task_group.
+A task group contains arguments to set up and tear down both the entire
+group and each individual task. Tasks in a task group will not run the `pre`
+and `post` blocks in the YAML file; instead, the tasks will run the task group's
+setup and teardown blocks.
 
-Task groups may also be configured directly inline inside the config\'s
-[build
-variants](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants)
+Task groups have additional options available that can be configured
+directly inline inside the config\'s [build
+variants](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants).
 
 ``` yaml
 task_groups:
@@ -1242,12 +1242,10 @@ The following constraints apply:
 -   Tasks within a task group will be dispatched in order declared.
 -   Any task (including members of task groups), can depend on specific
     tasks within a task group using the existing dependency system.
--   `Patchable`, `PatchOnly`, `Disable`, `AllowForGitTag` from project
-    task will overwrite the taskgroup parameters.
+-   `patchable`, `patch_only`, `disable`, and `allow_for_git_tag` from the project
+    task will overwrite the task group parameters.
 
-Tasks in the same task group on the same build variant will run
-sequentially on hosts. They will not run pre or post, which are only run
-by tasks not in task groups. Tasks in a group will be displayed as
+Tasks in a group will be displayed as
 separate tasks. Users can use display tasks if they wish to group the
 task group tasks.
 
