@@ -768,7 +768,7 @@ task. Only display tasks, not their execution tasks, are available to
 schedule patches against. Individual tasks in a display task are visible
 on the task page. Display task pages do not include any logs, though
 execution tasks' test results render on the display task's page. Users
-can restart the entire display task but not a subset of its execution
+can restart the entire display task or only its failed execution tasks, but not individual execution
 tasks.
 
 To create a display task, list its name and its execution tasks in a
