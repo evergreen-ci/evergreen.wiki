@@ -1148,14 +1148,15 @@ evaluated version of the project.
 ### Task Groups
 
 Task groups pin groups of tasks to sets of hosts. When tasks run in a
-task group on a host, they run serially, and the task directory is not
-removed between tasks.
+task group, the task directory is not removed between tasks, which
+allows tasks in the same task group to share state.
 
 Tasks in project configurations can be grouped within a task_group. A
 task_group contains arguments to set up and tear down both the entire
-group and each test. These are instead of the top-level pre and post
-arguments for the yaml file. An additional argument specifies the number
-of hosts on which to run this task_group.
+group and each test. Evergreen will run the task group setup and teardown
+instead of the top-level pre and post blocks in the yaml file. An
+additional argument specifies the number of hosts on which to run this
+task_group.
 
 Task groups may also be configured directly inline inside the config\'s
 [build
@@ -1212,9 +1213,11 @@ Parameters:
 -   `teardown_task`: commands to run after running each task. Note that
     post does not run for task group tasks.
 -   `max_hosts`: number of hosts across which to distribute the tasks in
-    this group. This defaults to 1. Values less than 1 or greater than
-    10 should be a validation error. There will be a validation warning
-    if maxhosts is greater than the number of tasks.
+    this group. This defaults to 1. There will be a validation warning
+    if max hosts is less than 1 or greater than the number of tasks in
+    task group. When max hosts is 1, this is a special case where the tasks
+    will run serially on a single host. If any task fails, the task group
+    will stop, so the remaining tasks after the failed one will not run.
 -   `timeout`: timeout handler which will be called instead of the
     top-level timeout handler. If it is not present, the top-level
     timeout handler will run if a top-level timeout handler exists.
