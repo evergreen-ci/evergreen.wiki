@@ -234,9 +234,8 @@ This command creates functions, tasks, and variants from a user-provided
 JSON file. Consider using one of the following tools to create the JSON
 file:
 
--   <https://github.com/evergreen-ci/shrub>
--   <https://github.com/evergreen-ci/shrub.py>
--   <https://github.com/evergreen-ci/shrub.ts>
+-   <https://github.com/evergreen-ci/shrub> (Go, officially maintained)
+-   <https://github.com/evergreen-ci/shrub.py> (Python, community maintained)
 
 Notes:
 
