@@ -234,7 +234,7 @@ Options:
 ### Patch Trigger Aliases
 
 Users can create aliases that can be used in patch builds (in the
-\"upstream\" project) to kick of a child patch (in the \"downstream\"
+\"upstream\" project) to kick off a child patch (in the \"downstream\"
 project). Create aliases in the upstream project in the Patch Trigger
 Aliases section of the project configuration page. Click \"NEW ALIAS\".
 
@@ -256,7 +256,7 @@ build, either by appending `--trigger-alias my_alias` to the evergreen
 patch command when creating a patch via the CLI, or by selecting that
 alias on the patch configure page on the new UI. The alias can also be
 added as a Github Trigger Alias in the GitHub Pull Request Testing
-section to kick of a child patch for each pull request opened in the
+section to kick off a child patch for each pull request opened in the
 repository as well as each subsequent push to each pull request.
 
 To pass information from the upstream patch to the downstream patch use
