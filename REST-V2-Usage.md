@@ -1131,12 +1131,15 @@ see instead the \"Copy Project Variables\" route.
 
     PATCH /projects/<project_id>
 
-Modify an existing project (restricted to project admins). If enabling
-the project, will attempt to enable webhooks, and enable PR testing and
-the commit queue if specified. For lists, if there is a complementary
+Modify an existing project (restricted to project admins). Will enable webhooks 
+if an enabled project, and enable PR testing and the commit queue if specified. 
+
+For lists, if there is a complementary
 \"delete\" field, then the former field indicates items to be added,
 while the \"delete\" field indicates items to be deleted. Otherwise, the
-given list will overwrite the original list.
+given list will overwrite the original list (the only exception is for project
+variables -- we will ignore any empty project variables to avoid accidentally 
+overwriting private variables).
 
 ##### Copy a Project 
 
