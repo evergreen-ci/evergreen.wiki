@@ -151,7 +151,9 @@ patch tasks)
 | start_at  | string | Optional. The identifier of the task to start at in the pagination                   |
 | limit     | int    | Optional. The number of tasks to be returned per page of pagination. Defaults to 100 |
 | variant   | string | Optional. Only return tasks within this variant                                      |
+| variant_regex   | string | Optional. Only return tasks within variants that match this regex              |
 | task_name | string | Optional. Only return tasks with this display name                                   |
+| status    | string | Optional. Only return tasks with this status                                   |
 
 ##### Get A Single Task
 
