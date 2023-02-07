@@ -7,8 +7,6 @@ settings page.
 
 ## Types of Special Users
 
-This is a test
-
 ### Superusers
 
 Superusers can be set in the Evergreen settings file and have access to
