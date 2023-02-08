@@ -256,6 +256,7 @@ Fields:
     may be defined directly inline or using YAML aliases on a build
     variant task. This is an alternative to referencing a task group
     defined in `task_groups` under the tasks of a given build variant.
+-   `disable`: determines whether or not a build variant will run or not. Set to false by default
 
 Additionally, an item in the `tasks` list can be of the form
 
