@@ -512,8 +512,8 @@ To cause a task to only run in versions NOT triggered from git tags, set
 To cause a task to only run in versions triggered from git tags, set
 `git_tag_only: true`.
 
-To cause a task to not run at all, set `disable: true`. All tasks within a build variant 
-can be disabled by setting `disable: true` at the build variant level.
+To cause a task to not run at all, set `disable: true`. Setting `disable: true` at the build variant level 
+will apply this behavior to all tasks in the build variant.
 
 -   This behaves similarly to commenting out the task but will not
     trigger any validation errors.
