@@ -245,7 +245,7 @@ Fields:
     If this should only activate when manually scheduled or by
     stepback/dependencies, set activate to false.
 -   `cron`: define with cron syntax (i.e. Min \| Hour \| DayOfMonth \|
-    Month \| DayOfWeekOptional) when a variant should be activated
+    Month \| DayOfWeekOptional) when (in UTC) a variant should be activated
     (Cannot be combined with batchtime). This also accepts descriptors
     such as `@daily` (reference
     [cron](https://godoc.org/github.com/robfig/cron) for more examples),
