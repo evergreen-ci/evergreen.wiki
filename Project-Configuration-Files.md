@@ -614,11 +614,14 @@ Every task has some expansions available by default:
 -   `${revision_order_id}` is Evergreen's internal revision order
     number, which increments on each commit, and includes the patch
     author name in patches
--   `${github_pr_number}` is the Github PR number associated with PR patches and PR triggered commit queue items
+-   `${github_pr_number}` is the Github PR number associated with PR
+    patches and PR triggered commit queue items
 -   `${github_org}` is the GitHub organization for the repo in which
-    this PR appears
--   `${github_repo}` is the GitHub repo in which the PR appears
--   `${github_author}` is the GitHub username of the creator of the PR
+    a PR or PR triggered commit queue item appears
+-   `${github_repo}` is the GitHub repo in which a PR or PR triggered
+    commit queue item appears
+-   `${github_author}` is the GitHub username of the creator of a PR
+    or PR triggered commit queue item
 -   `${triggered_by_git_tag}` is the name of the tag that triggered this
     version, if applicable
 -   `${is_commit_queue}` is the string \"true\" if this is a commit
