@@ -1040,15 +1040,21 @@ Parameters:
     priority than `env` and lower priority than `include_expansions_in_env`.
 -   `include_expansions_in_env`: specify one or more expansions to
     include in the environment. If you specify an expansion that does
-    not exist, it is ignored. In case of conflicting environment variables
-    defined by `env` or `add_expansions_to_env`, this has highest
-    priority.
--   `background`: if set to true, does not wait for the script to exit
-    before running the next commands
+    not exist, it is ignored. In case of conflicting environment
+    variables defined by `env` or `add_expansions_to_env`, this has
+    highest priority.
+-   `background`: if set to true, the script runs in the background
+    instead of the foreground. `shell.exec` starts the script but
+    does not wait for the script to exit before running the next command. 
+    If the background script exits with an error while the
+    task is still running, the task will continue running.
 -   `silent`: if set to true, does not log any shell output during
     execution; useful to avoid leaking sensitive info
--   `continue_on_err`: if set to true, causes command to exit with
-    success regardless of the script's exit code
+-   `continue_on_err`: by default, a task will fail if the script returns
+    a non-zero exit code; for scripts that set `background`, the task will
+    fail only if the script fails to start. If `continue_on_err`
+    is true and the script fails, it will be ignored and task
+    execution will continue.
 -   `system_log`: if set to true, the script's output will be written to
     the task's system logs, instead of inline with logs from the test
     execution.
@@ -1100,16 +1106,23 @@ Parameters:
     split on spaces for use as arguments\--note that expansions will
     *not* be split on spaces; each expansion represents its own
     argument.
--   `background`: if true, immediately return to caller
+-   `background`: if set to true, the process runs in the background
+    instead of the foreground. `subprocess.exec` starts the process but
+    does not wait for the process to exit before running the next command. 
+    If the background process exits with an error while the
+    task is still running, the task will continue running.
 -   `silent`: do not log output of command
 -   `system_log`: write output to system logs instead of task logs
 -   `working_dir`: working directory to start shell in
--   `ignore_standard_out`: if true, do not log standard out
+-   `ignore_standard_out`: if true, do not log standard output
 -   `ignore_standard_error`: if true, do not log standard error
 -   `redirect_standard_error_to_output`: if true, redirect standard
-    error to standard out
--   `continue_on_err`: if true, do not mark task as failed if command
-    fails
+    error to standard output
+-   `continue_on_err`: by default, a task will fail if the command returns
+    a non-zero exit code; for command that set `background`, the task will
+    fail only if the command fails to start. If `continue_on_err`
+    is true and the command fails, it will be ignored and task
+    execution will continue.
 -   `add_expansions_to_env`: when true, add all expansions to the
     command\'s environment. In case of conflicting environment variables
     defined by `env` or `include_expansions_in_env`, this has higher
@@ -1119,80 +1132,6 @@ Parameters:
     not exist, it is ignored. In case of conflicting environment variables
     defined by `env` or `add_expansions_to_env`, this has highest
     priority.
--   `add_to_path`: specify one or more paths which are prepended to the
-    `PATH` environment variable.
-
-## subprocess.scripting
-
-The `subprocess.scripting` command runs a command inside of a scripting
-environment/harness like a Python Virtual Environment or a GOPATH. It
-wraps [jasper\'s scripting
-harness](https://godoc.org/github.com/mongodb/jasper/scripting) and
-mirrors the `subprocess.exec` interface and behavior as closely as
-possible.
-
-``` yaml
-- command: subprocess.scripting
-  params:
-    harness: "python"
-    packages:
-      - "pymongo"
-      - "pyyaml"
-    lock_file: ${workdir}/src/requirements.txt
-    command: "buildscripts/smoke.py --continue_on_error"
-    harness_path: ".venv"
-```
-
-Parameters:
-
--   `harness` : specify the type of scripting harness to use. Use
-    `python` (defaults to python3), `python2`, `golang`, or `roswell`
-    (common-lisp).
--   `command`: the command line args, as a string to run in the
-    environment. You can specify a command either as an argument or as a
-    command but not both.
--   `args`: an argv list of strings to run as a command in the
-    environment. You can specify a command either as an argument or as a
-    command but not both.
--   `test_dir`: the directory where tests should be run. This cannot be
-    used if command or args is set.
--   `test_options`: the options that describe how the tests will execute
-    in the `test_dir`. Behavior of these options depends on which
-    harness is used. Options within `test_options`:
-    -   `name`: the name of the test.
-    -   `pattern`: filter names of tests to run based on this pattern.
-    -   `count`: the number of times the test should be run.
-    -   `args`: any additional arguments to the test binary.
--   `cache_duration_secs`: the duration to cache the configuration.
-    Defaults to 10 minutes. Once the duration has elapsed, Evergreen
-    will reconfigure the environment.
--   `cleanup_harness`: By default, harnesses are not removed when the
-    command terminates, which means that multiple commands can reuse the
-    same environment, if they\'re identically configured. When this is
-    true, Evergreen cleans up the harness before the command executes.
--   `lock_file`: Specifies dependencies in a lock file (e.g.
-    `requirements.txt`), if the harness supports it.
--   `packages`: A list of packages that will be installed in the
-    environment.
--   `harness_path`: A path, within the working directory where the
-    harness will be located.
-
-Additional, execution parameters, common with `subprocess.exec`:
-
--   `silent`: do not log output of command
--   `system_log`: write output to system logs instead of task logs
--   `working_dir`: working directory to start shell in
--   `ignore_standard_out`: if true, do not log standard out
--   `ignore_standard_error`: if true, do not log standard error
--   `redirect_standard_error_to_output`: if true, redirect standard
-    error to standard out
--   `continue_on_err`: if true, do not mark task as failed if command
-    fails
--   `add_expansions_to_env`: if true, add all expansions to the
-    command\'s environment.
--   `include_expansions_in_env`: specify one or more expansions to
-    include in the environment. If you specify an expansion that does
-    not exist, it is ignored.
 -   `add_to_path`: specify one or more paths which are prepended to the
     `PATH` environment variable.
 
