@@ -371,8 +371,8 @@ The parameters for each module are:
     the repository name as a top-level directory in `dir` if omitted
 -   `ref`: must be a commit hash, takes precedence over the `branch`
     parameter if both specified
--   `branch`: must be the name of branch, commit hashes [are not
-    accepted]{.title-ref}
+-   `branch`: must be the name of branch, commit hashes _are not
+    accepted_.
 
 ## gotest.parse_files
 
@@ -453,7 +453,7 @@ EC2 Parameters:
 -   `instance_type` - EC2 instance type. Must set if `ami` is set. May
     set if `distro` is set, which will override the value from the
     distro configuration.
--   `ipv6`- Set to true if instance should have [only]{.title-ref} an
+-   `ipv6`- Set to true if instance should have _only_ an
     IPv6 address, rather than a public IPv4 address.
 -   `key_name` - EC2 Key name. Must set if `aws_access_key_id` or
     `aws_secret_access_key` is set. Must not set otherwise.
@@ -1073,7 +1073,7 @@ Parameters:
 ## subprocess.exec
 
 The subprocess.exec command executes a binary file. On a Unix-like OS,
-you can also run a [#!]{.title-ref} script as if it were a binary. To
+you can also run a `#!` script as if it were a binary. To
 get similar behavior on Windows, try `bash.exe -c
 yourScript.sh`.
 
