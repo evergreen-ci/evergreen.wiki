@@ -1026,15 +1026,23 @@ Parameters:
 
 -   `script`: the script to run
 -   `working_dir`: the directory to execute the shell script in
--   `env`: a map of environment variables and their values. Unless
-    overridden, the environment variable \"CI\" will be set to \"true\"
-    and \"GOCACHE\" will be set to a subdirectory within the working
-    directory. \"EVR_TASK_ID\" will be set to the running task\'s ID.
+-   `env`: a map of environment variables and their values.  In case of
+    conflicting environment variables defined by `add_expansions_to_env` or
+    `include_expansions_in_env`, this has the lowest priority. Unless
+    overridden, the following environment variables will be set by default:
+    - \"CI\" will be set to \"true\".
+    - \"GOCACHE\" will be set to `${workdir}/.gocache`.
+    - \"EVR_TASK_ID\" will be set to the running task\'s ID.
+    - \"TMP\", \"TMPDIR\", and \"TEMP\" will be set to `${workdir}/tmp`.
 -   `add_expansions_to_env`: when true, add all expansions to the
-    shell\'s environment.
+    command\'s environment. In case of conflicting environment variables
+    defined by `env` or `include_expansions_in_env`, this has higher
+    priority than `env` and lower priority than `include_expansions_in_env`.
 -   `include_expansions_in_env`: specify one or more expansions to
     include in the environment. If you specify an expansion that does
-    not exist, it is ignored.
+    not exist, it is ignored. In case of conflicting environment variables
+    defined by `env` or `add_expansions_to_env`, this has highest
+    priority.
 -   `background`: if set to true, does not wait for the script to exit
     before running the next commands
 -   `silent`: if set to true, does not log any shell output during
@@ -1060,8 +1068,8 @@ Parameters:
 
 The subprocess.exec command executes a binary file. On a Unix-like OS,
 you can also run a [#!]{.title-ref} script as if it were a binary. To
-get similar behavior on Windows, try [bash.exe -c
-yourScript.sh]{.title-ref}.
+get similar behavior on Windows, try `bash.exe -c
+yourScript.sh`.
 
 ``` yaml
 - command: subprocess.exec
@@ -1080,10 +1088,14 @@ Parameters:
 
 -   `binary`: a binary to run
 -   `args`: a list of arguments to the binary
--   `env`: a map of environment variables and their values. Unless
-    overridden, the environment variable \"CI\" will be set to \"true\"
-    and \"GOCACHE\" will be set to a subdirectory within the working
-    directory. \"EVR_TASK_ID\" will be set to the running task\'s ID.
+-   `env`: a map of environment variables and their values.  In case of
+    conflicting environment variables defined by `add_expansions_to_env` or
+    `include_expansions_in_env`, this has the lowest priority. Unless
+    overridden, the following environment variables will be set by default:
+    - \"CI\" will be set to \"true\".
+    - \"GOCACHE\" will be set to `${workdir}/.gocache`.
+    - \"EVR_TASK_ID\" will be set to the running task\'s ID.
+    - \"TMP\", \"TMPDIR\", and \"TEMP\" will be set to `${workdir}/tmp`.
 -   `command`: a command string (cannot use with `binary` or `args`),
     split on spaces for use as arguments\--note that expansions will
     *not* be split on spaces; each expansion represents its own
@@ -1099,10 +1111,14 @@ Parameters:
 -   `continue_on_err`: if true, do not mark task as failed if command
     fails
 -   `add_expansions_to_env`: when true, add all expansions to the
-    command\'s environment.
+    command\'s environment. In case of conflicting environment variables
+    defined by `env` or `include_expansions_in_env`, this has higher
+    priority than `env` and lower priority than `include_expansions_in_env`.
 -   `include_expansions_in_env`: specify one or more expansions to
     include in the environment. If you specify an expansion that does
-    not exist, it is ignored.
+    not exist, it is ignored. In case of conflicting environment variables
+    defined by `env` or `add_expansions_to_env`, this has highest
+    priority.
 -   `add_to_path`: specify one or more paths which are prepended to the
     `PATH` environment variable.
 
