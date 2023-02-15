@@ -239,15 +239,12 @@ file:
 
 Notes:
 
--   generate.tasks cannot be called more than once per static variant.
--   generate.tasks cannot be called from a dynamic variant.
--   generate.tasks cannot redefine functions, tasks, or variants.
-    generate.tasks may only append new functions, tasks, and variants.
-    It is a validation error to modify an existing static or dynamic
-    function, task, or variant, or to define one twice in the JSON
-    document passed to the command. It is legal to specify a variant
-    multiple times in order to add additional tasks to the variant, as
-    long as no other variant metadata is changed.
+-   generate.tasks can only be used to append new functions, tasks, and variants,
+    or append tasks (new or existing) to an existing variant. generate.tasks cannot
+    redefine or modify existing functions, tasks, or variants (except for appending
+    tasks to the variant). It is a validation error to define a function, task,
+    or variant more than once in the JSON document passed to the command _except_
+    to specify a variant multiple times in order to append additional tasks to the variant.
 -   The calls to generate.tasks may not in aggregate in a single version
     generate more than 100 variants or more than 1000 tasks.
 -   Because generate.tasks retries on errors that aren\'t known to us,
