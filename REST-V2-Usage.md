@@ -1196,8 +1196,7 @@ start as query parameters to support legacy behavior).
 | Name             | Type   | Description                                                                                                                                                                                                                                                                                                  |
 |--------------------|---------|-------------------------------------------|
 | skip             | int    | Optional. Number of versions to skip.                                                                                                                                                                                                                                                                   |
-| limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.    
-|
+| limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.                                                                                                                                                                                                                                                                   |
 | revision_start   | int    | Optional. The version order number to start after, for pagination.                                                                                                                                                                                                                |
 | revision_end     | int    | Optional. The version order number to end at, for pagination.                                                                                                                                                                                                                   
 |
