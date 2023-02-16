@@ -1197,7 +1197,9 @@ start as query parameters to support legacy behavior).
 |--------------------|---------|-------------------------------------------|
 | skip             | int    | Optional. Number of versions to skip.                                                                                                                                                                                                                                                                        |
 | limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.                                                                                                                                                                                                                      |
-| start            | int    | Optional. The version order number to start after, for pagination.                                                                                                                                                                                                                                           |
+| revision_start   | int    | Optional. The version order number to start after, for pagination.      
+|
+| revision_end     | int    | Optional. The version order number to end at, for pagination.                                                                                                                                                                                                                                           |
 | requester        | string | Returns versions for this requester only. Defaults to `gitter_request` (caused by git commit, aka the repotracker requester). Can also be set to `patch_request`, `github_pull_request`, `trigger_request` (Project Trigger versions) , `merge_test` (commit queue patches), and `ad_hoc` (periodic builds). |
 | include_builds   | bool   | If set, will return some information for each build in the version.                                                                                                                                                                                                                                          |
 | by_build_variant | string | If set, will only include information for this build, and only return versions with this build activated. Must have `include_builds` set.                                                                                                                                                                    |
@@ -1219,6 +1221,35 @@ start as query parameters to support legacy behavior).
 | `errors`                | \[\]string      | List of errors creating the version                                                                                                  |
 | `build_variants_status` | \[\]buildDetail | List of documents of the associated build variant and the build id (this won\'t be populated if include_builds is set)               |
 | `builds`                | \[\]APIBuild    | List of builds for the version (only populated if include_builds is set). If include_tasks is set, then the task_cache is populated. |
+
+
+##### Modify Versions For A Project
+
+    PATCH /projects/<project_id>/versions
+
+Modifies a group of versions for a project. Parameters
+should be passed into the JSON body. Currently supports
+setting priority for all versions that the given options apply to.
+
+**Parameters**
+
+| Name             | Type   | Description                                                                                                                                                                                                                                                                                                  |
+|--------------------|---------|-------------------------------------------|
+| start_time_str   | int    | Timestamp to start looking for applicable versions.     
+|
+| end_time_str     | int    | Optional. Timestamp to stop looking for applicable versions.    
+|
+| revision_start   | int    | The version order number to start after.                                                                                                                                                                                                                                           |
+| revision_end     | int    | Optional. The version order number to end at.   
+|
+| priority         | int    | Priority to set for all tasks within applicable versions.                                                                                                                                                                                                                                                                        |
+| limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.                                                                                                                                                                                                                      |
+| requester        | string | Returns versions for this requester only. Defaults to `gitter_request` (caused by git commit, aka the repotracker requester). Can also be set to `patch_request`, `github_pull_request`, `trigger_request` (Project Trigger versions) , `merge_test` (commit queue patches), and `ad_hoc` (periodic builds). |
+| include_builds   | bool   | If set, will return some information for each build in the version.                                                                                                                                                                                                                                          |
+| by_build_variant | string | If set, will only include information for this build, and only return versions with this build activated. Must have `include_builds` set.                                                                                                                                                                    |
+| include_tasks    | bool   | If set, will return some information for each task in the included builds. This is only allowed if `include_builds` is set.                                                                                                                                                                                  |
+| by_task          | string | If set, will only include information for this task, and will only return versions with this task activated. Must have `include_tasks` set.                                                                                                                                                                  |
+| skip             | int    | Optional. Number of versions to skip.                                                                                                                                                                                                                                                                        |
 
 
 ##### Get Tasks For A Project
