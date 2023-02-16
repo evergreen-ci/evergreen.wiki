@@ -1196,10 +1196,15 @@ start as query parameters to support legacy behavior).
 | Name             | Type   | Description                                                                                                                                                                                                                                                                                                  |
 |--------------------|---------|-------------------------------------------|
 | skip             | int    | Optional. Number of versions to skip.                                                                                                                                                                                                                                                                        |
-| limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.                                                                                                                                                                                                                      |
+| limit            | int    | Optional. The number of versions to be returned per page of pagination. Defaults to 20.                                                                                                                                                                                                                   
+|
 | revision_start   | int    | Optional. The version order number to start after, for pagination.      
 |
 | revision_end     | int    | Optional. The version order number to end at, for pagination.                                                                                                                                                                                                                                           |
+| start_time_str   | string | Timestamp to start looking for applicable versions.     
+|
+| end_time_str     | string | Optional. Timestamp to stop looking for applicable versions.  
+|
 | requester        | string | Returns versions for this requester only. Defaults to `gitter_request` (caused by git commit, aka the repotracker requester). Can also be set to `patch_request`, `github_pull_request`, `trigger_request` (Project Trigger versions) , `merge_test` (commit queue patches), and `ad_hoc` (periodic builds). |
 | include_builds   | bool   | If set, will return some information for each build in the version.                                                                                                                                                                                                                                          |
 | by_build_variant | string | If set, will only include information for this build, and only return versions with this build activated. Must have `include_builds` set.                                                                                                                                                                    |
@@ -1235,9 +1240,9 @@ setting priority for all versions that the given options apply to.
 
 | Name             | Type   | Description                                                                                                                                                                                                                                                                                                  |
 |--------------------|---------|-------------------------------------------|
-| start_time_str   | int    | Timestamp to start looking for applicable versions.     
+| start_time_str   | string | Timestamp to start looking for applicable versions.     
 |
-| end_time_str     | int    | Optional. Timestamp to stop looking for applicable versions.    
+| end_time_str     | string | Optional. Timestamp to stop looking for applicable versions.    
 |
 | revision_start   | int    | The version order number to start after.                                                                                                                                                                                                                                           |
 | revision_end     | int    | Optional. The version order number to end at.   
