@@ -1103,8 +1103,8 @@ exception of project variables, task annotation settings, workstation settings, 
     GET /projects
 
 Returns a paginated list of all projects. Any authenticated user can
-access this endpoint, so sensitive information such as variables are
-omitted.
+access this endpoint, so potentially sensitive information (variables, task 
+annotation settings, workstation settings, and container secrets) is omitted.
 
 **Parameters**
 
