@@ -3,7 +3,8 @@
 The Project and Distro settings pages can be found at the right side
 dropdown on the navigation menu. All users can access the distro
 settings page and Project Admins and Superusers can access the project
-settings page.
+settings page. All users can access basic project information via the /projects route
+(this omits project variables, task annotation and workstation settings, and container secrets).
 
 ## Types of Special Users
 
