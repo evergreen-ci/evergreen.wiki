@@ -986,6 +986,8 @@ Returns the version object that was created
 ### Project
 
 A project corresponds to a single repository.
+Most of these project fields are accessible to all users via the /projects route, with the
+exception of project variables, task annotation settings, workstation settings, and container secrets.
 
 #### Objects
 
