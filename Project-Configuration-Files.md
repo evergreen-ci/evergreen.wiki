@@ -1322,9 +1322,12 @@ supported as a space-separated list. For example,
 Some commits to your repository don't need to be tested. The obvious
 examples here would be documentation or configuration files for other
 Evergreen projects---changes to README.md don't need to trigger your
-builds. To address this, project files can define a top-level `ignore`
+builds. 
+
+To address this, project files can define a top-level `ignore`
 list of gitignore-style globs which tell Evergreen to not automatically
-run tasks for commits that only change ignored files.
+run tasks for commits that only change ignored files, and we will not 
+create PR patches but instead send a successful status. 
 
 ``` yaml
 ignore:
