@@ -426,7 +426,7 @@ that all execute independently:
         with the tunable planner and is the only dispatcher that can
         handle dependencies have not yet been satisfied.
 
-# Version Control
+## Version Control
 
 Enabling version control for configurations on the project page will
 allow a number of the settings detailed above to also be specified in
