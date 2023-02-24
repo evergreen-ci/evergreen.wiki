@@ -1368,18 +1368,18 @@ override this behavior at the project or command level by log type
     used to authenticate.
 
 Multiple loggers can be specified. An example config file that wants to
-send task logs to S3 in addition to the Evergreen database is:
+send task logs to S3 in addition to the Cedar buildlogger is:
 
 ``` yaml
 command_type: test
 loggers:
   task:
-    - type: evergreen
+    - type: buildlogger
     - type: file
   agent:
-    - type: evergreen
+    - type: buildlogger
   system:
-    - type: evergreen
+    - type: buildlogger
 tasks:
   [...]
 ```
@@ -1396,9 +1396,9 @@ only apply the settings to that command. An example is:
         splunk_server: ${splunk_server}
         splunk_token: ${splunk_token}
     agent:
-      - type: evergreen
+      - type: buildlogger
     system:
-      - type: evergreen
+      - type: buildlogger
   params:
     [...]
 ```
