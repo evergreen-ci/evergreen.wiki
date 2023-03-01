@@ -68,7 +68,7 @@ stranded tasks and stop it from terminating hosts.
 
 Disable the monitor if:
 
--   Task heartbeats aren\'t being correctly tracked in the database.
+-   Task heartbeats aren't being correctly tracked in the database.
 -   The runner is not able to ssh into dynamic hosts.
 -   It is too aggressively terminating hosts. Keep in mind that
     disabling the monitor entirely to try and keep hosts up longer will

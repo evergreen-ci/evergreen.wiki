@@ -84,7 +84,7 @@ page.
 
 This command parses results in Evergreen's JSON test result format and
 posts them to the API server. The use case for this command is when you
-wish to store test logs yourself elsewhere. Evergreen\'s JSON format
+wish to store test logs yourself elsewhere. Evergreen's JSON format
 allows you to send test metadata and a link to the test logs to
 Evergreen, which Evergreen will then link from the UI and API.
 
@@ -247,10 +247,10 @@ Notes:
     to specify a variant multiple times in order to append additional tasks to the variant.
 -   The calls to generate.tasks may not in aggregate in a single version
     generate more than 100 variants or more than 1000 tasks.
--   Because generate.tasks retries on errors that aren\'t known to us,
+-   Because generate.tasks retries on errors that aren't known to us,
     it may appear that your generate.tasks is hanging until timeout.
     There may be details of this in the task logs; please ask in
-    #evergreen-users if you aren\'t sure what to do with a hanging
+    #evergreen-users if you aren't sure what to do with a hanging
     generate.tasks.
 
 ``` yaml
@@ -317,7 +317,7 @@ applies patches to the source after cloning it, if the task was created
 by a patch submission.
 
 **Note**: You likely want to call manifest.load prior to
-git.get_project. If you don\'t, you will always use the branch specified
+git.get_project. If you don't, you will always use the branch specified
 in the module section even if the module is pinned at a different commit
 for your version.
 
@@ -476,7 +476,7 @@ Docker Parameters:
 -   `command` - The command to run on the container. Does not not
     support shell interpolation. If not specified, will use the default
     entrypoint.
--   `distro` - Required. The distro\'s container pool is used to
+-   `distro` - Required. The distro's container pool is used to
     find/create parents for the container.
 -   `image` - Required. The image to use for the container. If image is
     a URL, then the image is imported, otherwise it is pulled.
@@ -619,7 +619,7 @@ Docker Only:
 
 -   `host_id`: The unique identifier of the container.
 -   `parent_id`: The unique identifier of the parent of the container
-    (may be given as the parent host\'s tag, i.e. evergreen-assigned
+    (may be given as the parent host's tag, i.e. evergreen-assigned
     ID).
 -   `image`: The image used for the container.
 -   `command`: The command run on the container.
@@ -627,7 +627,7 @@ Docker Only:
     `<port>/<protocol>`) to ports on the container host. Only available
     if `publish_ports` was set for `host.create`.
 
-If there\'s an error in host.create, these will be available from
+If there's an error in host.create, these will be available from
 host.list in this form:
 
 -   `host_id`: The ID of the intent host we were trying to create
@@ -669,8 +669,8 @@ performance plugin.
 
 Parameters:
 
--   `file`: the JSON file to save to Evergreen\'s DB
--   `name`: name of the file you\'re saving, typically a test name
+-   `file`: the JSON file to save to Evergreen's DB
+-   `name`: name of the file you're saving, typically a test name
 
 There is no schema enforced for the file itself - it is simply parsed as
 JSON and then saved as BSON.
@@ -868,7 +868,7 @@ Parameters:
     see the file; \"public\" (the default), which allows anyone to see
     the file; \"none\", which hides the file from the UI for everybody;
     or \"signed\", which creates a pre signed url, allowing logged-in
-    users to see the file (even if it\'s private on s3). Visibility:
+    users to see the file (even if it's private on s3). Visibility:
     signed should not be combined with permissions: public-read or
     permissions: public-read-write.
 -   `patchable`: defaults to true. If set to false, the command will
@@ -1029,10 +1029,10 @@ Parameters:
     overridden, the following environment variables will be set by default:
     - \"CI\" will be set to \"true\".
     - \"GOCACHE\" will be set to `${workdir}/.gocache`.
-    - \"EVR_TASK_ID\" will be set to the running task\'s ID.
+    - \"EVR_TASK_ID\" will be set to the running task's ID.
     - \"TMP\", \"TMPDIR\", and \"TEMP\" will be set to `${workdir}/tmp`.
 -   `add_expansions_to_env`: when true, add all expansions to the
-    command\'s environment. In case of conflicting environment variables
+    command's environment. In case of conflicting environment variables
     defined by `env` or `include_expansions_in_env`, this has higher
     priority than `env` and lower priority than `include_expansions_in_env`.
 -   `include_expansions_in_env`: specify one or more expansions to
@@ -1097,7 +1097,7 @@ Parameters:
     overridden, the following environment variables will be set by default:
     - \"CI\" will be set to \"true\".
     - \"GOCACHE\" will be set to `${workdir}/.gocache`.
-    - \"EVR_TASK_ID\" will be set to the running task\'s ID.
+    - \"EVR_TASK_ID\" will be set to the running task's ID.
     - \"TMP\", \"TMPDIR\", and \"TEMP\" will be set to `${workdir}/tmp`.
 -   `command`: a command string (cannot use with `binary` or `args`),
     split on spaces for use as arguments\--note that expansions will
@@ -1121,7 +1121,7 @@ Parameters:
     is true and the command fails, it will be ignored and task
     execution will continue.
 -   `add_expansions_to_env`: when true, add all expansions to the
-    command\'s environment. In case of conflicting environment variables
+    command's environment. In case of conflicting environment variables
     defined by `env` or `include_expansions_in_env`, this has higher
     priority than `env` and lower priority than `include_expansions_in_env`.
 -   `include_expansions_in_env`: specify one or more expansions to

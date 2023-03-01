@@ -41,7 +41,7 @@ specific information about the tests that ran in a certain task.
 
 ### Description
 
-Retrieving information on Evergreen\'s hosts can be helpful for system
+Retrieving information on Evergreen's hosts can be helpful for system
 monitoring. To fetch this information, make a call to `GET /hosts`,
 which returns a paginated list of hosts. Page through the results to
 inspect all hosts.
@@ -110,7 +110,7 @@ To add/delete variables and specify which are private:
 ### Description
 
 To copy a project to a new project, this is the route you would use. To
-define the new project\'s name (which is required), we would include a
+define the new project's name (which is required), we would include a
 query parameter, for example:
 
     projects/my_first_project/copy?new_project=my_second_project

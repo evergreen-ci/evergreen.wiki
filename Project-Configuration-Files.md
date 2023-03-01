@@ -9,14 +9,10 @@ simple YAML config language.
 
 Before reading onward, you should check out some example project files:
 
-1.  [Sample tutorial project
-    file](https://github.com/evergreen-ci/sample.git)
-2.  [Evergreen's own project
-    file](https://github.com/evergreen-ci/evergreen/blob/master/self-tests.yml)
-3.  [The MongoDB Tools project
-    file](https://github.com/mongodb/mongo-tools/blob/master/common.yml)
-4.  [The MongoDB Server project
-    file](https://github.com/mongodb/mongo/blob/master/etc/evergreen.yml)
+1.  [Sample tutorial project file](https://github.com/evergreen-ci/sample.git)
+2.  [Evergreen's own project file](https://github.com/evergreen-ci/evergreen/blob/master/self-tests.yml)
+3.  [The MongoDB Tools project file](https://github.com/mongodb/mongo-tools/blob/master/common.yml)
+4.  [The MongoDB Server project file](https://github.com/mongodb/mongo/blob/master/etc/evergreen.yml)
 
 Though some of them are quite large, the pieces that make them up are
 very simple.
@@ -129,7 +125,7 @@ function.
 
 ### Tests
 
-As you\'ve read above, a task is a single unit of work in Evergreen. A
+As you've read above, a task is a single unit of work in Evergreen. A
 task may contain any number of logical tests. A test has a name, status,
 time taken, and associated logs, and each test displays in a table in
 the Evergreen UI. If your task runs tests, note that Evergreen does not
@@ -137,7 +133,7 @@ automatically parse the results of the tests to display in the UI - you
 have to do a bit more configuration to tell it how to parse/attach the
 results.
 
-In order to tell Evergreen how to handle tests, you\'ll need to add a
+In order to tell Evergreen how to handle tests, you'll need to add a
 command at the end of your task which attaches test results. The Project
 Commands section of this wiki has a list of the commands available, each
 supporting a different format, with specific ones to accommodate common
@@ -154,7 +150,7 @@ test results:
 ```
 
 If you specify one of these commands and there are no results to attach,
-the command will no-op by default. If you\'d like the task to instead
+the command will no-op by default. If you'd like the task to instead
 fail in this scenario, you can specify `must_have_test_results: true` in
 your task
 
@@ -239,7 +235,7 @@ Fields:
 -   `batchtime`: interval of time in minutes that Evergreen should wait
     before activating this variant. The default is set on the project
     settings page. This can also be set for individual tasks. Only applies to tasks from mainline commits.
--   `activate`: by default, we\'ll activate if the whole version is
+-   `activate`: by default, we'll activate if the whole version is
     being activated or if batchtime specifies it should be activated. If
     we instead want to activate immediately, then set activate to true.
     If this should only activate when manually scheduled or by
@@ -287,7 +283,7 @@ Evergreen.
 Configuration files listed in `include` will be merged with the main
 project configuration file. All top-level configuration files can define
 includes. This will accept a list of filenames and module names. If the
-include isn\'t given, we will only use the main project configuration
+include isn't given, we will only use the main project configuration
 file.
 
 ``` yaml

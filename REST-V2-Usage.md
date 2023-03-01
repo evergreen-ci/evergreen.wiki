@@ -47,7 +47,7 @@ They contain 3 fractional seconds with a 'dot' separator.
 ### Empty Fields
 
 A returned object will always contain its complete list of fields. Any
-field that does not have an associated value will be filled with JSON\'s
+field that does not have an associated value will be filled with JSON's
 null value.
 
 ## Resources
@@ -95,7 +95,7 @@ comprise a suite of tests or generation of a set of artifacts.
 | `time_taken_ms`        | int           | Number of milliseconds this task took during execution                                                                                                                                                                                                               |
 | `expected_duration_ms` | int           | Number of milliseconds expected for this task to execute                                                                                                                                                                                                             |
 | `previous_executions`  | \[Task\]      | Contains previous executions of the task if they were requested, and available. May be empty.                                                                                                                                                              |
-| `parent_task_id`       | string        | The ID of the task\'s parent display task, if requested and available                                                                                                                                                                                      |
+| `parent_task_id`       | string        | The ID of the task's parent display task, if requested and available                                                                                                                                                                                      |
 | ` artifacts`           | \[File\]      | The list of artifacts associated with the task.
 
 **Logs**
@@ -183,7 +183,7 @@ finished.
 Abort the task of the given ID. Can only be performed if the task is in
 progress.
 
-##### Change A Task\'s Execution Status
+##### Change A Task's Execution Status
 
     PATCH /tasks/<task_id> 
 
@@ -194,7 +194,7 @@ progress.
 | Name      | Type    | Description                                                               |
 |--------------------|---------|-------------------------------------------|
 | activated | boolean | The activation status of the task to be set to                            |
-| priority  | int     | The priority of this task\'s execution. Limited to 100 for non-superusers |
+| priority  | int     | The priority of this task's execution. Limited to 100 for non-superusers |
 
 For example, to set activate the task and set its status priority to
 100, add the following JSON to the request body:
@@ -485,7 +485,7 @@ A manifest is a representation of the modules associated with a version.
 | revision | string                | The revision of the version.                                      |
 | project  | string                | The project identifier for the version.                           |
 | branch   | string                | The branch of the repository.                                     |
-| modules  | map\[string\]\*Module | Map from the Github repository name to the module\'s information. |
+| modules  | map\[string\]\*Module | Map from the Github repository name to the module's information. |
 | is_base  | bool                  | True if the version is a mainline build.                          |
 
 **Module**
@@ -610,7 +610,7 @@ Trying to terminate a host which has already been terminated will result
 in an error.
 
 All other host statuses will result in an attempt to terminate using the
-provider\'s API
+provider's API
 
 A response code of 200 OK indicates that the host was successfully
 terminated
@@ -626,7 +626,7 @@ Immediately changes the RDP password of a Windows host with a given ID.
 Users may only change passwords for hosts which were created by them,
 unless the user is a super-user.
 
-A response code of 200 OK indicates that the host\'s password was
+A response code of 200 OK indicates that the host's password was
 successfully terminated
 
 Attempting to set the RDP password of a host that is not a Windows host
@@ -651,7 +651,7 @@ is a super-user
 
 The expiration date of a host may not be more than 1 week in the future.
 
-A response code of 200 OK indicates that the host\'s expiration was
+A response code of 200 OK indicates that the host's expiration was
 successfully extended.
 
 Attempt to extend the expiration time of a terminated host will result
@@ -682,7 +682,7 @@ A patch is a manually initiated version submitted to test local changes.
 | project_id            | string           | Name of the project                                                                                                                  |
 | branch                | string           | The branch on which the patch was initiated                                                                                          |
 | git_hash              | string           | Hash of commit off which the patch was initiated                                                                                     |
-| patch_number          | int              | Incrementing counter of user\'s patches                                                                                              |
+| patch_number          | int              | Incrementing counter of user's patches                                                                                              |
 | author                | string           | Author of the patch                                                                                                                  |
 | status                | string           | Status of patch                                                                                                                      |
 | commit_queue_position | int              | Only populated for commit queue patches: returns the 0-indexed position of the patch on the queue, or -1 if not on the queue anymore |
@@ -833,7 +833,7 @@ buildvariant.
 | `activated`             | bool       | Whether this build was manually initiated                                                                                                                                                                                                                                        |
 | `activated_by`          | string     | Who initiated the build                                                                                                                                                                                                                                                          |
 | `activated_time`        | time       | When the build was initiated                                                                                                                                                                                                                                                     |
-| `order`                 | int        | Incrementing counter of project\'s builds                                                                                                                                                                                                                                        |
+| `order`                 | int        | Incrementing counter of project's builds                                                                                                                                                                                                                                        |
 | `tasks`                 | \[string\] | The tasks to be run on this build                                                                                                                                                                                                                                                |
 | `time_taken_ms`         | int        | How long the build took to complete all tasks                                                                                                                                                                                                                                    |
 | `display_name`          | string     | Displayed title of the build showing version and variant running                                                                                                                                                                                                                 |
@@ -974,7 +974,7 @@ the request, rather than retrieved from the repo.
 
 | Name       | Type         | Description                                                                                                                                                                         |
 |--------------------|---------|-------------------------------------------|
-| project_id | string       | Required. This is the project with which the version will be associated, and the code to test will be checked out from the project\'s branch.                                       |
+| project_id | string       | Required. This is the project with which the version will be associated, and the code to test will be checked out from the project's branch.                                       |
 | message    | string       | Optional. A description of the version which will be displayed in the UI                                                                                                            |
 | activate   | boolean      | Optional. If true, the defined tasks will run immediately. Otherwise, the version will be created and can be activated in the UI                                                    |
 | is_adhoc   | boolean      | Optional. If true, the version will be indicated as coming from an ad hoc source and will not display as if it were a patch or commit. If false, it will be assumed to be a commit. |
@@ -1222,7 +1222,7 @@ start as query parameters to support legacy behavior).
 | `message`               | string          | Message left with the commit                                                                                                         |
 | `status`                | string          | The status of the version                                                                                                            |
 | `errors`                | \[\]string      | List of errors creating the version                                                                                                  |
-| `build_variants_status` | \[\]buildDetail | List of documents of the associated build variant and the build id (this won\'t be populated if include_builds is set)               |
+| `build_variants_status` | \[\]buildDetail | List of documents of the associated build variant and the build id (this won't be populated if include_builds is set)               |
 | `builds`                | \[\]APIBuild    | List of builds for the version (only populated if include_builds is set). If include_tasks is set, then the task_cache is populated. |
 
 
@@ -1303,10 +1303,10 @@ Restricted to superusers due to the fact it modifies ALL projects.
 |--------------------|---------|-------------------------------------------|
 | to_replace  | string | Required. Variable value to search and replace.                   |
 | replacement | string | Required. Value to replace the variables that match `to_replace`. |
-| dry_run     | bool   | If set to true, we don\'t complete the update                     |
+| dry_run     | bool   | If set to true, we don't complete the update                     |
 
 
-If `dry_run` is set, the route doesn\'t update but returns a map of
+If `dry_run` is set, the route doesn't update but returns a map of
 `projectId` to a list of keys that will be replaced.
 
 if `dry_run` is not set, route returns a map of `projectId` to a list of
@@ -1409,12 +1409,12 @@ Fetches distros defined in the system.
 | Name | Type   | Description                             |
 |------|--------|-----------------------------------------|
 | name | string | The unique name of the public key       |
-| key  | string | The public key, (e.g: \'ssh-rsa \...\') |
+| key  | string | The public key, (e.g: 'ssh-rsa ...') |
 
 
 #### Endpoints
 
-##### Fetch Current User\'s SSH Public Keys
+##### Fetch Current User's SSH Public Keys
 
     GET /keys
 
@@ -1672,7 +1672,7 @@ issues.
 | `title`       | string                   | Optional. The attachment title.                                                                                                                          |
 | `title_link`  | string                   | Optional. A URL that turns the title into a link.                                                                                                        |
 | `text`        | string                   | If `fallback` is empty, this is required. The main body text of the attachment as plain text, or with markdown using `mrkdwn_in`.                        |
-| `fallback`    | string                   | If `text` is empty, this is required. A plain text summary of an attachment for clients that don\'t show formatted text (eg. IRC, mobile notifications). |
+| `fallback`    | string                   | If `text` is empty, this is required. A plain text summary of an attachment for clients that don't show formatted text (eg. IRC, mobile notifications). |
 | `mrkdwn_in`   | \[\]string               | Optional. An array of fields that should be formatted with markdown.                                                                                     |
 | `color`       | string                   | Optional. The message color. Can either be one of good (green), warning (yellow), danger (red), or any hex color code (eg. #439FE0).                     |
 | `author_name` | string                   | Optional. The display name of the author.                                                                                                                |
@@ -1855,7 +1855,7 @@ is: :: { \"users\": \[\"list\", \"of\", \"users\"\] } :
     POST /users/<user_id>/roles
 
 Adds the specified roles to the specified user. Attempting to add a
-duplicate role will result in an error. If you\'re unsure of what roles
+duplicate role will result in an error. If you're unsure of what roles
 you want to add, you probably want to POST To /users/user_id/permissions
 instead. Note that usage of this endpoint requires that the requesting
 user have security to modify roles. The format of the body is: :

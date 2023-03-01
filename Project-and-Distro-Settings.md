@@ -32,7 +32,7 @@ for entire guilds. The project admins (or Evergreen admins, if no
 project admins exist) are then able to approve/reject requested access
 for their project.
 
-If you\'d like to use Entitlements for entire teams, then the team
+If you'd like to use Entitlements for entire teams, then the team
 should be part of a Guild, as this is refreshed every day and better
 supports employees moving teams. Guilds can also dynamically add users
 who match certain characteristics.
@@ -96,7 +96,7 @@ file via an expansion.
 
 Options:
 
--   Checking **private** makes the variable redacted so the value won\'t
+-   Checking **private** makes the variable redacted so the value won't
     be visible on the projects page or by API routes.
 -   Checking **admin only** ensures that the variable can only be used
     by admins and mainline commits.
@@ -191,10 +191,10 @@ There are two options for aliases:
     tags** to use with the existing project configuration (as you would
     for other aliases).
 
-If you choose to use the project\'s existing project config file, you
+If you choose to use the project's existing project config file, you
 can set `git_tag_only` to true for tasks you only want running on
 git-tag-triggered versions, or `allow_for_git_tags` to false for tasks
-you don\'t want to run on git-tag-triggered versions).
+you don't want to run on git-tag-triggered versions).
 
 Ambiguous behavior is outlined here:
 
@@ -224,7 +224,7 @@ Options:
 -   Level: Trigger based on either a task or a build completing.
 -   Variant and task regexes: Trigger based on these variants (if
     build-level) or variants and tasks (if task-level) completing.
--   Definition file: The path to the downstream project\'s config file.
+-   Definition file: The path to the downstream project's config file.
     This may be the same as the main project configuration file but does
     not have to be.
 -   Alias: Run a subset of tasks by specifying an alias. Otherwise, all
@@ -288,7 +288,7 @@ finishes\" with Build Initiator = Periodic Build.
 
 Also note that periodic builds cannot currently be used to schedule
 tasks for which you hope to use performance tooling, like performance
-monitoring charts. Use a cron to schedule your tasks if you\'d like to
+monitoring charts. Use a cron to schedule your tasks if you'd like to
 use performance tooling.
 
 ### Task Sync
@@ -377,7 +377,7 @@ that all execute independently:
     implementations are equivalent.
 
 2.  *Task Planning* manages how tasks are ordered in the queue. There
-    are two implementations, Evergreen\'s Legacy implementation which
+    are two implementations, Evergreen's Legacy implementation which
     orders tasks using a short circuiting list of comparison operation,
     and the \"Tunable\" implementation which uses a point-based
     algorithim that makes it possible to tune the factors that impact
