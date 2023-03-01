@@ -118,17 +118,24 @@ Aliases can also be defined locally as shown
 
 ### GitHub Pull Request Testing
 
-Checking this box will have Evergreen automatically create a patch for
+Enabling \"Automated Testing\" will have Evergreen automatically create a patch for
 each pull request opened in the repository as well as each subsequent
 push to each pull request. In order for this to work, you must fill out
 at least 1 row in the section titled \"GitHub Patch Definitions,\" as
 those define what tasks will be run in this patch.
 
-You can also automatically create a patch in a *different* project for
+If you'd like the option of creating patches but wouldn't like it to happen automatically,
+you can enable \"Manual Testing\".
+
+![github_testing.png](images/github_testing.png)
+
+You can also have tasks run for a *different* project for
 each pull request opened in the repository as well as each subsequent
 push to each pull request. To do that, add a trigger aliases to the
 \"Github Trigger Alias\" section. Before an alias can be added, it needs
 to be defined in the \"Patch Trigger Aliases\" section.
+
+![github_trigger_alias.png](images/github_trigger_alias.png)
 
 For security reasons, commits by users outside of your organization will
 not automatically be run. A patch will still be created and must be
