@@ -317,7 +317,7 @@ We will maintain the following merge rules:
     name, command type, and callback/exec timeout.
 -   It is illegal to define a build variant multiple times except to add
     additional tasks to it. That is, a build variant should only be
-    defined once, but other files can include this build variant\'s
+    defined once, but other files can include this build variant's
     definition in order to add more tasks to it. This is also how we
     merge generated variants.
 -   Matrix definitions or axes cannot be defined for more than one yaml.
@@ -391,7 +391,7 @@ Fields:
 ### Pre, Post, and Timeout
 
 All projects can have a `pre` and `post` field which define a list of
-command to run at the start and end of every task that isn\'t in a task
+command to run at the start and end of every task that isn't in a task
 group. For task groups, setup_task and teardown_task will run instead.
 These are incredibly useful as a place for results commands or for
 cleanup and setup tasks.
@@ -499,7 +499,7 @@ early_termination:
 ### Limiting When a Task Will Run
 
 The following can be added to a task definition OR to a task listed
-under a build variant (so that it will only effect that variant\'s
+under a build variant (so that it will only effect that variant's
 task).
 
 To cause a task to only run in commit builds, set `patchable: false`.
@@ -604,7 +604,7 @@ Every task has some expansions available by default:
     to // we will be deprecating this, please use `${project}`
 -   `${project_id}` is the project ID the task belongs to (note that for
     later projects, this is the unique hash, whereas for earlier
-    projects this is the same as `${project}`. If you aren\'t sure which
+    projects this is the same as `${project}`. If you aren't sure which
     you are, you can check using this API route:
     `https://evergreen.mongodb.com/rest/v2/<project_id>`)
 -   `${branch_name}` is the name of the branch being tested by the
@@ -809,7 +809,7 @@ task within a specific build variant).
 
 ### OOM Tracker
 
-This is set to true at the top level if you\'d like to enable the OOM Tracker for your project.
+This is set to true at the top level if you'd like to enable the OOM Tracker for your project.
 
 ### Matrix Variant Definition
 
@@ -1171,7 +1171,7 @@ and `post` blocks in the YAML file; instead, the tasks will run the task group's
 setup and teardown blocks.
 
 Task groups have additional options available that can be configured
-directly inline inside the config\'s [build
+directly inline inside the config's [build
 variants](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#build-variants).
 
 ``` yaml
@@ -1240,7 +1240,7 @@ Parameters:
     set.)
 -   `share_processes`: by default, processes and Docker state changes
     (e.g. containers, images, volumes) are cleaned up between each
-    task\'s execution. If this is set to true, cleanup will be deferred
+    task's execution. If this is set to true, cleanup will be deferred
     until the task group is finished. Defaults to false.
 
 The following constraints apply:
@@ -1264,7 +1264,7 @@ task group tasks.
 ### Task Dependencies
 
 A task can be made to depend on other tasks by adding the depended on
-tasks to the task\'s depends_on field. The following additional
+tasks to the task's depends_on field. The following additional
 parameters are available:
 
 -   `status` - string (default: \"success\"). One of \[\"success\",
@@ -1456,8 +1456,8 @@ is complete (or when the task is complete, if `should_continue` is set).
 | Name            | Type    | Description                                                                                                                                                 |
 |--------------------|---------|-------------------------------------------|
 | status          | string  | Required. The overall task status. This can be \"success\" or \"failed\". If this is configured incorrectly, the task will system fail.                     |
-| type            | string  | The failure type. This can be \"setup\", \"system\", or \"test\" (see above section for corresponding colors). Will default to the command\'s failure type. |
-| desc            | string  | Provide details on the task failure. This is limited to 500 characters. Will default to the command\'s display name.                                        |
+| type            | string  | The failure type. This can be \"setup\", \"system\", or \"test\" (see above section for corresponding colors). Will default to the command's failure type. |
+| desc            | string  | Provide details on the task failure. This is limited to 500 characters. Will default to the command's display name.                                        |
 | should_continue | boolean | Defaults to false. If set, will finish running the task before setting the status.                                                                          |
 
 Example in a command:
@@ -1472,7 +1472,7 @@ Example in a command:
 
 ### Task Fields Override Hierarchy
 
-The tasks\' specific fields will be taken into priority in the following
+The task's specific fields will be taken into priority in the following
 order:
 
 -   The fields in the build variant definition
