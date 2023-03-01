@@ -127,7 +127,7 @@ those define what tasks will be run in this patch.
 If you'd like the option of creating patches but wouldn't like it to happen automatically,
 you can enable \"Manual Testing\".
 
-![github_testing.png](images/github_testing.png)
+![github_settings.png](images/github_settings.png)
 
 You can also have tasks run for a *different* project for
 each pull request opened in the repository as well as each subsequent
