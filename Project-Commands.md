@@ -1155,3 +1155,5 @@ Parameters:
 
 Both parameters are optional. If not set, the task will use the
 definition from the project config.
+
+Commands can also be configured to run if timeout occurs, as documented [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#pre-post-and-timeout).
