@@ -272,11 +272,14 @@ To pass information from the upstream patch to the downstream patch use
 
 Evergreen has the capability to periodically run a set of tasks in the
 project on a cron. This section holds settings allowing you to specify
-what should be run periodically, and how often.
+what should be run periodically, and how often. **This is different than build variant crons** because
+a build variant cron activates build variants on _existing waterfall commits_ based on the cron you specify 
+(so if you want it to run daily, it’ll activate the most recent build variant at that time daily),
+whereas a new periodic build will be created each interval regardless of whether there are new commits.
 
 Options:
 
--   Interval: Evergreen will run the specified tasks every X hours, with
+-   Interval: Evergreen will create a version and run the specified tasks every X hours, with
     X being specified by this field. The first run will happen
     immediately after the settings are saved
 -   Config File: The .yml file that defines tasks to run. This can be
