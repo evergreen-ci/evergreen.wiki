@@ -1771,7 +1771,21 @@ Give Permissions to User
 
     POST /users/<user_id>/permissions  Grants the user specified by user_id the permissions in the request body. 
 
-Note that usage of this endpoint requires that the requesting user have security to modify roles. The format of the body is:  ::     {      "resource_type": "project",      "resources": ["project1", "project2"],      "permissions": {         "project_tasks: 30,         "project_patches": 10      }    }  * resource_type - the type of resources for which permission is granted. Must be one of "project", "distro", or "superuser" * resources - an array of strings representing what resources the access is for. For a resource_type of project, this will be a list of projects. For a resource_type of distro, this will be a list of distros. * permissions - an object whose keys are the permission keys returned by the /permissions endpoint above, and whose values are the levels of access to grant for that permission (also returned by the /permissions endpoint)  
+Note that usage of this endpoint requires that the requesting user have security to modify roles. The format of the body is : 
+```
+{
+      "resource_type": "project",
+      "resources": ["project1", "project2"],
+      "permissions": {
+         "project_tasks: 30,
+         "project_patches": 10
+      }
+}
+```
+  
+* resource_type - the type of resources for which permission is granted. Must be one of "project", "distro", or "superuser" 
+* resources - an array of strings representing what resources the access is for. For a resource_type of project, this will be a list of projects. For a resource_type of distro, this will be a list of distros. 
+* permissions - an object whose keys are the permission keys returned by the /permissions endpoint above, and whose values are the levels of access to grant for that permission (also returned by the /permissions endpoint)  
 
 Get User Permissions
 
@@ -1786,11 +1800,19 @@ Get User Permissions
 
 Retrieves all permissions for the user (ignoring basic permissions that
 are given to all users, unless all=true is included). The format of the
-response is: :: \[ { \"type\": \"project\", \"permissions\": {
-\"project1\": { \"project_tasks\": 30, \"project_patches\": 10 },
-\"project2\": { \"project_tasks\": 10, \"project_patches\": 10 } } } {
-\"type\": \"distro\", \"permissions\": { \"distro1\": {
-\"distro_settings\": 10 } } } \]
+response is :  
+```
+[ {
+ "type": "project",
+ "permissions": {
+    "project1": { "project_tasks": 30, "project_patches": 10 },
+    "project2": { "project_tasks": 10, "project_patches": 10 } }
+ } 
+ {
+ "type": "distro",
+ "permissions": { "distro1": {"distro_settings": 10 } } 
+  } ]
+```
 
 -   type - the type of resources for which the listed permissions apply.
     Will be \"project\", \"distro\", or \"superuser\"
