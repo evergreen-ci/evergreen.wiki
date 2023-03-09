@@ -1546,7 +1546,7 @@ Returns a paginated list of task stats associated with a specific project filter
 |Name            |Type                                  |Description    
 |----------------|--------------------------------------|------------------------------
 |after_date      |string                                |The start date (included) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.
-|before_dates    |string                                |The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.    
+|before_date     |string                                |The end date (excluded) of the targeted time interval. The format is "YYYY-MM-DD". The date is UTC.    
 |group_num_days  |int                                   |Optional. Indicates that the statistics should be aggregated by groups of`group_num_days`days. The first group will start on`after_date`, the last group will end on the day preceding`before_date`and may have less than`group_num_days`days. Defaults to 1.    
 |requesters      |[]string or comma separated strings   |Optional. The requesters that triggered the task execution. Accepted values are`mainline`,`patch`,`trigger`, and`adhoc`. Defaults to`mainline`.    
 |tasks           |[]string or comma separated strings   |The tasks to include in the statistics.    
