@@ -192,6 +192,7 @@ buildvariants:
     batchtime: 20 // overrides build variant batchtime of 60
   - name: failing_test
     activate: false
+    tags: ["special"]
   - name: timeout_test
     cron: @daily
     patchable: false
@@ -252,6 +253,7 @@ Fields:
     may be defined directly inline or using YAML aliases on a build
     variant task. This is an alternative to referencing a task group
     defined in `task_groups` under the tasks of a given build variant.
+-   `tags`: optional list of tags to group the build variant for alias definitions (explained [here](https://github.com/evergreen-ci/evergreen/wiki/Project-Configuration-Files#task-and-variant-tags))
 -   `disable`: determines whether or not a build variant will run or not. Set to false by default
 
 Additionally, an item in the `tasks` list can be of the form
