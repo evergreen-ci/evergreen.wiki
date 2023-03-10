@@ -661,7 +661,7 @@ given module
 -   `${<module_name>_owner}` is the Github repo owner for the evergreen
     module associated with this task
 
-### Task Tags
+### Task and Variant Tags
 
 Most projects have some implicit grouping at every layer. Some tests are
 integration tests, others unit tests; features can be related even if
@@ -669,8 +669,8 @@ their tests are stored in different places. Evergreen provides an
 interface for manipulating tasks using this kind of reasoning through
 *tag selectors.*
 
-Tags are defined as an array as part of a task definition. Tags should
-be self-explanatory and human-readable.
+Tags are defined as an array as part of a task or variant definition. Tags should
+be self-explanatory and human-readable. Variant tags are used for grouping alias definitions.
 
 ``` yaml
 tasks:
@@ -691,6 +691,11 @@ tasks:
   tags: ["integration", "frontend", "js"]
   commands:
     - func: "do test"
+
+buildvariants:
+  ## this variant has a tag to be used for alias definitions
+- name: my_variant
+  tags: ["pr_testing"]
 ```
 
 Tags can be referenced in variant definitions to quickly include groups
