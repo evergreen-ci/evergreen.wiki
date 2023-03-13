@@ -132,7 +132,6 @@ Project admins configure the commit queue through the [Projects page](https://sp
 * Chose how many approvals are required on pull requests before they can be enqueued 
 * Add/remove patch definitions for tests to be run against PRs (tags or variant and task regexes)
 
-Important: The commit queue does not respect branch protection rules. If you would like commit signing or approvals to be enforced, it must be set up on the project settings page. Other branch protection rules will not apply. 
 
 ## Queue Monitoring
 The commit queue for a specified project can be viewed in the [web UI](https://spruce.mongodb.com/commit-queue/mongodb-mongo-master)
