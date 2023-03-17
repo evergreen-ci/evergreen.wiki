@@ -284,6 +284,13 @@ Hosts can be set to never expire using the `--no-expire` tag (although each user
 
 Instance type can only be changed if the host is stopped. Hosts can be stopped and started using `evergreen host start/stop --host <id> --wait <set-to-block>`. To change instance type, `host modify --type` (approved types can be configured from the admin settings). 
 
+### Run a script on a host
+Run a bash script on a host.
+```
+evergreen host exec --host <host_id> --script <bash script>
+```
+This is useful to unblock a host when it can't be reached over SSH.
+
 Other Commands
 --
 
