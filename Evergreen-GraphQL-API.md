@@ -98,10 +98,7 @@ query ($options: MainlineCommitsOptions!, $buildVariantOptions: BuildVariantOpti
 }
 ```
 
-Traditionally, fetching the desired data would have required a minimum of two
-fetch requests for a given task using the REST API. With GraphQL, however, it
-can be achieved in just one request, simplifying the process and improving
-efficiency.
+Take the below query which fetches both a task and its base task. Traditionally, fetching the desired data would have required a minimum of two requests for a given task using the REST API. With GraphQL, however, it can be achieved in just one request. Additionally, we only return the data that is required by the application requesting the data. 
 
 ```graphql
 {
