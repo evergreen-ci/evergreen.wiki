@@ -1,4 +1,4 @@
 This doc has been moved to
 the [docs site](https://docs.devprod.prod.corp.mongodb.com/evergreen/Modify-Evergreen/Using-Degrade-Mode) and pulls
 from the [docs
-directory](https://github.com/evergreen-ci/evergreen/blob/main/docs/Using-Degrade-Mode.md).
+directory](https://github.com/evergreen-ci/evergreen/blob/main/docs/).
