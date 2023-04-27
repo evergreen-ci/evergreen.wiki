@@ -1,4 +1,4 @@
 This doc has been moved to
-the [docs site](<https://docs.devprod.prod.corp.mongodb.com/evergreen/Test-with-Evergreen/Using-the-Command-Line-Tool>) and pulls
+the [docs site](<https://docs.devprod.prod.corp.mongodb.com/evergreen/Using-the-Command-Line-Tool>) and pulls
 from the [docs
 directory](https://github.com/evergreen-ci/evergreen/blob/main/docs/).
